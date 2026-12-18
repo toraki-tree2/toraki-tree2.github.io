@@ -51,16 +51,26 @@ python3 -m http.server -d website 8000
 | 연락 가능 시간 | INTRO 정보 카드, CONTACT 하단 `.hours` |
 | FAQ·유의사항 | `#faq` 섹션 |
 | 작품 추가 | `assets/works/`에 이미지 추가 후 `#worksList` 안에 `.work` 버튼 복사 |
+| 환율 기준 | 스크립트의 `USD_KRW`(기본 1344), `JPY_KRW`(기본 8.345) 상수 |
+| 번역 문구 | 스크립트의 `I18N` 객체(한국어 원문 → 영어/일본어)와 `LOC` 객체(제목·메타·신청서 양식) |
 
 작품 버튼 형식:
 
 ```html
 <button type="button" class="work" data-full="assets/works/10.jpg" aria-label="작품 10 크게 보기">
-  <img src="assets/works/10.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 10" width="1180" height="700" loading="lazy" decoding="async">
+  <span class="work-thumb">
+    <img src="assets/works/10.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 10" width="1180" height="700" loading="lazy" decoding="async">
+  </span>
   <span class="work-tag">WORK 10</span>
   <span class="work-zoom" aria-hidden="true">크게 보기</span>
 </button>
 ```
+
+## 언어·통화 전환
+
+- 헤더 오른쪽의 `KR` / `EN` / `JP` 버튼으로 전환하며, 선택은 `localStorage`(`toraki-lang`)와 URL 쿼리(`?lang=en`, `?lang=ja`)로 기억됩니다.
+- 영어는 USD(`Math.round(krw / 1344)`), 일본어는 JPY(`Math.round(krw / 8.345 / 100) * 100`)로 환산해 표시합니다.
+- 세로로 긴 작품(04, 07)은 버튼에 `data-pos="top"`을 주면 썸네일이 위쪽(얼굴) 중심으로 잘립니다.
 
 ## 확인이 필요한 숫자
 

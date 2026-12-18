@@ -74,6 +74,8 @@ a{color:inherit}
     radial-gradient(640px 480px at 60% 100%, rgba(224,242,254,.45), rgba(224,242,254,0) 65%);
 }
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
 @media(max-width:560px){.wrap{padding:0 18px}}
 
 /* ---------- header ---------- */
@@ -98,16 +100,36 @@ a{color:inherit}
 .brand-txt b{font-size:14px;font-weight:800;letter-spacing:.14em}
 .brand-txt em{font-style:normal;font-size:10px;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
 .status{
-  display:inline-flex;align-items:center;gap:6px;margin-left:auto;
+  display:inline-flex;align-items:center;gap:6px;
   font-size:10.5px;font-weight:700;color:#0369a1;letter-spacing:.02em;
   background:#f0f9ff;border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;
 }
 .status i{width:6px;height:6px;border-radius:50%;background:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.16);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.86)}}
-.header-cta{margin-left:10px}
+.header-tools{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;flex:0 0 auto;
+  background:#eaf6ff;border:1px solid var(--line);border-radius:999px;
+}
+.lang-btn{
+  appearance:none;-webkit-appearance:none;border:1px solid transparent;background:transparent;
+  font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1.2;
+  color:var(--ink-3);padding:5px 9px;border-radius:999px;cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.lang-btn:hover{color:var(--sky-1)}
+.lang-btn.is-active{background:#fff;color:var(--sky-1);box-shadow:0 2px 8px rgba(2,132,199,.16)}
+.lang-btn:focus-visible{outline:2px solid var(--sky-2);outline-offset:1px}
 @media(max-width:760px){
   .status{display:none}
-  .header-cta{margin-left:auto;padding:11px 16px;font-size:12.5px}
+  .header-inner{gap:8px}
+  .header-tools{gap:7px}
+  .header-cta{padding:10px 14px;font-size:12.5px}
+  .lang-btn{padding:5px 7px;font-size:10px}
+}
+@media(max-width:380px){
+  .brand-txt em{display:none}
+  .header-cta{padding:10px 12px;font-size:12px}
 }
 
 /* ---------- buttons ---------- */
@@ -273,46 +295,55 @@ a{color:inherit}
 .view-toggle button svg{width:12px;height:12px}
 .view-toggle button:hover{color:var(--sky-1)}
 .view-toggle button.is-active{background:#fff;color:var(--sky-1);box-shadow:0 2px 8px rgba(2,132,199,.14)}
-.works{column-count:3;column-gap:16px}
-@media(max-width:920px){.works{column-count:2}}
-@media(max-width:560px){.works{column-count:1}}
+.works{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:920px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .work{
-  position:relative;display:block;width:100%;margin:0 0 16px;padding:8px;
-  background:#fff;border:1px solid var(--line);border-radius:20px;
+  position:relative;display:block;width:100%;margin:0;padding:6px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
   box-shadow:0 2px 10px rgba(15,23,42,.04);
   font:inherit;color:inherit;text-align:left;cursor:zoom-in;
-  break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;
   transition:transform .26s var(--ease),box-shadow .26s ease,border-color .26s ease;
 }
-.work:focus-visible{transform:translateY(-4px);border-color:#bae6fd;outline:none;box-shadow:0 0 0 3px rgba(56,189,248,.35),0 18px 40px rgba(2,132,199,.16)}
-@media(hover:hover){.work:hover{transform:translateY(-4px);border-color:#bae6fd;box-shadow:0 18px 40px rgba(2,132,199,.16)}}
-.work img{display:block;width:100%;height:auto;border-radius:13px;background:var(--box)}
+.work:focus-visible{transform:translateY(-3px);border-color:#bae6fd;outline:none;box-shadow:0 0 0 3px rgba(56,189,248,.35),0 14px 30px rgba(2,132,199,.16)}
+@media(hover:hover){.work:hover{transform:translateY(-3px);border-color:#bae6fd;box-shadow:0 14px 30px rgba(2,132,199,.16)}}
+.work-thumb{position:relative;display:block;overflow:hidden;border-radius:11px;aspect-ratio:4/3;background:linear-gradient(180deg,#f4faff,#e8f4ff)}
+.work img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--box);transition:transform .4s var(--ease)}
+@media(hover:hover){.work:hover img{transform:scale(1.06)}}
+.work[data-pos="top"] img{object-position:center top}
 .work-tag{
-  position:absolute;left:17px;top:17px;z-index:2;
-  font-size:9px;font-weight:800;letter-spacing:.16em;color:#0369a1;
+  position:absolute;left:12px;top:12px;z-index:2;
+  font-size:8px;font-weight:800;letter-spacing:.14em;color:#0369a1;
   background:rgba(255,255,255,.92);border:1px solid var(--line-2);border-radius:999px;
-  padding:4px 9px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:3px 7px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
 .work-zoom{
-  position:absolute;inset:8px;border-radius:13px;z-index:1;
-  display:grid;place-items:center;gap:6px;
-  background:rgba(15,23,42,.30);color:#fff;
-  font-size:10.5px;font-weight:700;letter-spacing:.14em;
-  opacity:0;transition:opacity .26s ease;
+  position:absolute;inset:6px;border-radius:11px;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:rgba(15,23,42,.34);color:#fff;padding:6px;text-align:center;
+  font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.35;
+  opacity:0;transition:opacity .24s ease;
 }
-.work-zoom svg{width:22px;height:22px;opacity:.9}
+.work-zoom svg{width:20px;height:20px;opacity:.95}
 .work:focus-visible .work-zoom{opacity:1}
 @media(hover:hover){.work:hover .work-zoom{opacity:1}}
+@media(hover:none){
+  .work-zoom{
+    inset:auto 9px 9px auto;flex-direction:row;gap:3px;
+    background:rgba(255,255,255,.92);color:#0369a1;border:1px solid var(--line-2);
+    border-radius:999px;padding:3px 7px;font-size:9px;opacity:1;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .work-zoom svg{width:11px;height:11px}
+}
 .works.is-rail{
-  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
-  scroll-snap-type:x mandatory;padding:2px 2px 14px;
+  display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;padding:2px 2px 12px;
   scrollbar-width:thin;scrollbar-color:#bae6fd transparent;
 }
 .works.is-rail::-webkit-scrollbar{height:6px}
 .works.is-rail::-webkit-scrollbar-thumb{background:#cfe7fb;border-radius:99px}
-.works.is-rail .work{flex:0 0 auto;width:min(78vw,420px);margin:0;scroll-snap-align:center}
-.works.is-rail .work img{height:clamp(300px,42vh,400px);width:100%;object-fit:contain;background:linear-gradient(180deg,#f4faff,#e8f4ff)}
-.works.is-rail .work-tag,.works.is-rail .work-zoom{display:none}
+.works.is-rail .work{flex:0 0 auto;width:min(62vw,220px);scroll-snap-align:center}
 
 /* ---------- 03 type ---------- */
 .tabs{
@@ -494,6 +525,11 @@ a{color:inherit}
   font-size:11.5px;line-height:1.75;color:var(--ink-2);
 }
 .calc-foot b{color:var(--ink)}
+.rate-note{
+  margin:12px 0 0;padding:9px 14px;border-radius:12px;
+  background:rgba(240,249,255,.8);border:1px dashed var(--line-2);
+  font-size:10.5px;line-height:1.65;color:var(--ink-3);
+}
 
 /* ---------- 06 faq ---------- */
 .faq{display:grid;gap:8px}
@@ -671,8 +707,15 @@ a{color:inherit}
       <span class="brand-mark" aria-hidden="true">T</span>
       <span class="brand-txt"><b>TORAKI</b><em>tree2</em></span>
     </a>
-    <span class="status"><i aria-hidden="true"></i>신규 의뢰 접수 중</span>
-    <a class="btn btn-primary header-cta" href="#contact">의뢰하기</a>
+    <div class="header-tools">
+      <span class="status"><i aria-hidden="true"></i>신규 의뢰 접수 중</span>
+      <div class="lang-switch" role="group" aria-label="언어 선택">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true" aria-label="한국어" data-no-i18n>KR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English" data-no-i18n>EN</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" aria-label="日本語" data-no-i18n>JP</button>
+      </div>
+      <a class="btn btn-primary header-cta" href="#contact">의뢰하기</a>
+    </div>
   </div>
 </header>
 
@@ -736,7 +779,7 @@ a{color:inherit}
              alt="Toraki(tree2) 일러스트 — 노을 지는 바다를 배경으로 앉아 있는 캐릭터"
              width="1180" height="653" fetchpriority="high" decoding="async">
       </figure>
-      <div class="float float-price"><b>두상 50,000원 ~</b>타입·옵션으로 금액 계산</div>
+      <div class="float float-price"><b id="floatPrice" data-dyn>두상 50,000원 ~</b>타입·옵션으로 금액 계산</div>
       <div class="float float-term"><b>평균 7 ~ 8일</b>수정 2회 포함</div>
     </div>
     <dl class="facts">
@@ -771,49 +814,67 @@ a{color:inherit}
 
     <div class="works" id="worksList">
       <button type="button" class="work" data-full="assets/works/01.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17928165350_Re.jpg" aria-label="작품 01 크게 보기">
-        <img src="assets/works/01.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 01" width="1180" height="653" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/01.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 01" width="1180" height="653" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 01</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
       <button type="button" class="work" data-full="assets/works/02.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17928165351_Re.jpg" aria-label="작품 02 크게 보기">
-        <img src="assets/works/02.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 02" width="1180" height="712" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/02.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 02" width="1180" height="712" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 02</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
       <button type="button" class="work" data-full="assets/works/03.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17928165352_Re.jpg" aria-label="작품 03 크게 보기">
-        <img src="assets/works/03.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 03" width="1180" height="644" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/03.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 03" width="1180" height="644" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 03</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
-      <button type="button" class="work" data-full="assets/works/04.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17928165353_Re.jpg" aria-label="작품 04 크게 보기">
-        <img src="assets/works/04.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 04" width="1130" height="1500" loading="lazy" decoding="async">
+      <button type="button" class="work" data-pos="top" data-full="assets/works/04.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17928165353_Re.jpg" aria-label="작품 04 크게 보기">
+        <span class="work-thumb">
+              <img src="assets/works/04.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 04" width="1130" height="1500" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 04</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
       <button type="button" class="work" data-full="assets/works/05.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17927506830_Re.jpg" aria-label="작품 05 크게 보기">
-        <img src="assets/works/05.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 05" width="1180" height="695" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/05.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 05" width="1180" height="695" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 05</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
       <button type="button" class="work" data-full="assets/works/06.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17927506831_Re.jpg" aria-label="작품 06 크게 보기">
-        <img src="assets/works/06.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 06" width="1180" height="653" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/06.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 06" width="1180" height="653" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 06</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
-      <button type="button" class="work" data-full="assets/works/07.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17927507090_Re.jpg" aria-label="작품 07 크게 보기">
-        <img src="assets/works/07.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 07" width="801" height="1500" loading="lazy" decoding="async">
+      <button type="button" class="work" data-pos="top" data-full="assets/works/07.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17927507090_Re.jpg" aria-label="작품 07 크게 보기">
+        <span class="work-thumb">
+              <img src="assets/works/07.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 07" width="801" height="1500" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 07</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
       <button type="button" class="work" data-full="assets/works/08.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17975588630_Re.jpg" aria-label="작품 08 크게 보기">
-        <img src="assets/works/08.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 08" width="1180" height="682" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/08.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 08" width="1180" height="682" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 08</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
       <button type="button" class="work" data-full="assets/works/09.jpg" data-origin="https://artmugfile5.cafe24.com/image/up_img/detail/1/goods_18784/17975588180_Re.jpg" aria-label="작품 09 크게 보기">
-        <img src="assets/works/09.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 09" width="1180" height="623" loading="lazy" decoding="async">
+        <span class="work-thumb">
+              <img src="assets/works/09.jpg" alt="Toraki(tree2) 일러스트 포트폴리오 09" width="1180" height="623" loading="lazy" decoding="async">
+        </span>
         <span class="work-tag">WORK 09</span>
-        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>크게 보기</span>
+        <span class="work-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>클릭하여 크게 보기</span>
       </button>
     </div>
   </section>
@@ -827,15 +888,15 @@ a{color:inherit}
     </div>
 
     <div class="tabs" role="tablist" aria-label="작업 타입 선택">
-      <button type="button" role="tab" class="tab is-active" id="tab-head" aria-controls="panel-head" aria-selected="true" data-type="head"><b>두상</b><span>50,000원</span></button>
-      <button type="button" role="tab" class="tab" id="tab-bust" aria-controls="panel-bust" aria-selected="false" tabindex="-1" data-type="bust"><b>흉상</b><span>70,000원</span></button>
-      <button type="button" role="tab" class="tab" id="tab-half" aria-controls="panel-half" aria-selected="false" tabindex="-1" data-type="half"><b>반신</b><span>90,000원</span></button>
-      <button type="button" role="tab" class="tab" id="tab-full" aria-controls="panel-full" aria-selected="false" tabindex="-1" data-type="full"><b>전신</b><span>100,000원</span></button>
+      <button type="button" role="tab" class="tab is-active" id="tab-head" aria-controls="panel-head" aria-selected="true" data-type="head"><b>두상</b><span data-price="50000" data-dyn>50,000원</span></button>
+      <button type="button" role="tab" class="tab" id="tab-bust" aria-controls="panel-bust" aria-selected="false" tabindex="-1" data-type="bust"><b>흉상</b><span data-price="70000" data-dyn>70,000원</span></button>
+      <button type="button" role="tab" class="tab" id="tab-half" aria-controls="panel-half" aria-selected="false" tabindex="-1" data-type="half"><b>반신</b><span data-price="90000" data-dyn>90,000원</span></button>
+      <button type="button" role="tab" class="tab" id="tab-full" aria-controls="panel-full" aria-selected="false" tabindex="-1" data-type="full"><b>전신</b><span data-price="100000" data-dyn>100,000원</span></button>
     </div>
 
     <article class="panel is-in" role="tabpanel" id="panel-head" aria-labelledby="tab-head" tabindex="0">
       <div>
-        <span class="panel-price">TYPE 01 · <b>50,000원</b></span>
+        <span class="panel-price">TYPE 01 · <b data-price="50000" data-dyn>50,000원</b></span>
         <h3>두상 <em>어깨 위</em></h3>
         <p class="panel-desc">얼굴과 표정, 눈빛에 집중한 클로즈업 타입입니다. 캐릭터의 인상을 가장 선명하게 보여 줄 수 있어 프로필과 방송 대기화면에 잘 어울립니다.</p>
         <a class="panel-cta" href="#price" data-pick="head">이 타입으로 견적 내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -858,7 +919,7 @@ a{color:inherit}
 
     <article class="panel" role="tabpanel" id="panel-bust" aria-labelledby="tab-bust" tabindex="0" hidden>
       <div>
-        <span class="panel-price">TYPE 02 · <b>70,000원</b></span>
+        <span class="panel-price">TYPE 02 · <b data-price="70000" data-dyn>70,000원</b></span>
         <h3>흉상 <em>가슴 라인</em></h3>
         <p class="panel-desc">의상과 손동작까지 담아 캐릭터의 분위기를 한눈에 전달합니다. 얼굴과 의상을 함께 보여 줄 수 있어 가장 무난하게 쓰이는 타입입니다.</p>
         <a class="panel-cta" href="#price" data-pick="bust">이 타입으로 견적 내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -881,7 +942,7 @@ a{color:inherit}
 
     <article class="panel" role="tabpanel" id="panel-half" aria-labelledby="tab-half" tabindex="0" hidden>
       <div>
-        <span class="panel-price">TYPE 03 · <b>90,000원</b></span>
+        <span class="panel-price">TYPE 03 · <b data-price="90000" data-dyn>90,000원</b></span>
         <h3>반신 <em>허리 ~ 골반</em></h3>
         <p class="panel-desc">상반신 전체와 팔, 소품까지 구도에 여유가 있어 장면을 만들기 좋습니다. 커버곡 일러스트나 굿즈처럼 화면을 채우는 그림에 어울립니다.</p>
         <a class="panel-cta" href="#price" data-pick="half">이 타입으로 견적 내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -904,7 +965,7 @@ a{color:inherit}
 
     <article class="panel" role="tabpanel" id="panel-full" aria-labelledby="tab-full" tabindex="0" hidden>
       <div>
-        <span class="panel-price">TYPE 04 · <b>100,000원</b></span>
+        <span class="panel-price">TYPE 04 · <b data-price="100000" data-dyn>100,000원</b></span>
         <h3>전신 <em>머리부터 발끝</em></h3>
         <p class="panel-desc">포즈와 의상 전체를 담아 한 장의 완성된 CG로 만드는 타입입니다. 캐릭터의 전신과 분위기를 가장 풍부하게 보여 줄 수 있습니다.</p>
         <a class="panel-cta" href="#price" data-pick="full">이 타입으로 견적 내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -924,6 +985,8 @@ a{color:inherit}
         </div>
       </div>
     </article>
+
+    <p class="rate-note">USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.</p>
   </section>
 
   <!-- ================= 04 PROCESS ================= -->
@@ -979,25 +1042,25 @@ a{color:inherit}
               <input type="radio" name="ctype" value="head" checked>
               <span class="rc-name">두상</span>
               <span class="rc-sub">어깨 위</span>
-              <span class="rc-price">50,000원</span>
+              <span class="rc-price" data-price="50000" data-dyn>50,000원</span>
             </label>
             <label class="radio-card">
               <input type="radio" name="ctype" value="bust">
               <span class="rc-name">흉상</span>
               <span class="rc-sub">가슴 라인</span>
-              <span class="rc-price">70,000원</span>
+              <span class="rc-price" data-price="70000" data-dyn>70,000원</span>
             </label>
             <label class="radio-card">
               <input type="radio" name="ctype" value="half">
               <span class="rc-name">반신</span>
               <span class="rc-sub">허리 ~ 골반</span>
-              <span class="rc-price">90,000원</span>
+              <span class="rc-price" data-price="90000" data-dyn>90,000원</span>
             </label>
             <label class="radio-card">
               <input type="radio" name="ctype" value="full">
               <span class="rc-name">전신</span>
               <span class="rc-sub">머리부터 발끝</span>
-              <span class="rc-price">100,000원</span>
+              <span class="rc-price" data-price="100000" data-dyn>100,000원</span>
             </label>
           </div>
         </fieldset>
@@ -1012,7 +1075,7 @@ a{color:inherit}
                 <span class="opt-name">배경 추가</span>
                 <span class="opt-desc">캐릭터 뒤에 배경을 함께 그립니다.</span>
               </span>
-              <span class="opt-price">+ 40,000원</span>
+              <span class="opt-price" data-price="40000" data-plus data-dyn>+ 40,000원</span>
             </label>
             <label class="opt">
               <input type="checkbox" name="opt" value="split">
@@ -1021,7 +1084,7 @@ a{color:inherit}
                 <span class="opt-name">배경 분리</span>
                 <span class="opt-desc">배경을 따로 쓸 수 있게 작업합니다.</span>
               </span>
-              <span class="opt-price">+ 10,000원</span>
+              <span class="opt-price" data-price="10000" data-plus data-dyn>+ 10,000원</span>
             </label>
             <label class="opt">
               <input type="checkbox" name="opt" value="fan">
@@ -1030,7 +1093,7 @@ a{color:inherit}
                 <span class="opt-name">팬 캐릭터 추가</span>
                 <span class="opt-desc">메인 캐릭터 옆에 작은 캐릭터를 더합니다.</span>
               </span>
-              <span class="opt-price">+ 10,000원</span>
+              <span class="opt-price" data-price="10000" data-plus data-dyn>+ 10,000원</span>
             </label>
             <label class="opt">
               <input type="checkbox" name="opt" value="broadcast">
@@ -1039,7 +1102,7 @@ a{color:inherit}
                 <span class="opt-name">방송용</span>
                 <span class="opt-desc">방송 화면·대기화면 규격으로 맞춥니다.</span>
               </span>
-              <span class="opt-price">+ 50,000원</span>
+              <span class="opt-price" data-price="50000" data-plus data-dyn>+ 50,000원</span>
             </label>
             <label class="opt">
               <input type="checkbox" name="opt" value="commercial">
@@ -1057,7 +1120,7 @@ a{color:inherit}
           <legend>인원 수</legend>
           <div class="people-row">
             <button type="button" class="step-btn" data-step="-1" aria-label="인원 줄이기" disabled>−</button>
-            <output class="people-out" id="peopleOut" aria-live="polite">1명</output>
+            <output class="people-out" id="peopleOut" aria-live="polite" data-dyn>1명</output>
             <button type="button" class="step-btn" data-step="1" aria-label="인원 늘리기">+</button>
           </div>
           <p class="people-note">2인 이상은 1인당 기본가로 계산됩니다. 한 화면에 여러 캐릭터를 그리는 경우 구도 난이도에 따라 금액이 조정될 수 있습니다.</p>
@@ -1067,14 +1130,14 @@ a{color:inherit}
       <aside class="calc-summary" aria-label="예상 견적과 신청서">
         <div class="sum-label">예상 금액</div>
         <div class="sum-total">
-          <strong id="total">50,000</strong><span>원</span>
+          <strong id="total" data-dyn>50,000원</strong>
         </div>
         <div class="sum-badge" id="commercialBadge">상업용 라이선스는 별도 견적으로 안내드립니다.</div>
-        <ul class="breakdown" id="breakdown"></ul>
+        <ul class="breakdown" id="breakdown" data-dyn></ul>
         <p class="sum-note">표시 금액은 예상 견적입니다. 배경 복잡도·소품 수·구도에 따라 조정될 수 있습니다.</p>
 
         <div class="sheet-head"><span>신청서 미리보기</span><span>자동 작성</span></div>
-        <pre class="sheet" id="sheet" tabindex="0" aria-label="자동 작성된 신청서">[Toraki (tree2) 커ﬄ션 신청서]
+        <pre class="sheet" id="sheet" tabindex="0" aria-label="자동 작성된 신청서" data-dyn>[Toraki (tree2) 커미션 신청서]
 
 1. 사용 용도 : 비상업용
 2. 신청 타입 : 두상
@@ -1096,6 +1159,7 @@ a{color:inherit}
       <b>상업용·복잡한 배경</b>은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며,
       정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다.
     </p>
+    <p class="rate-note">USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.</p>
     <noscript>
       <p class="calc-foot">자바스크립트를 켜면 예상 견적 계산기와 작품 크게 보기를 사용할 수 있습니다. 문의는 아래 연락처로 보내 주세요.</p>
     </noscript>
@@ -1383,7 +1447,7 @@ a{color:inherit}
       lbImg.classList.add('is-loading');
       lbImg.setAttribute('src', src);
     }
-    lbImg.setAttribute('alt', img ? img.getAttribute('alt') : '작품 이미지');
+    lbImg.setAttribute('alt', img ? img.getAttribute('alt') : tr('작품 이미지'));
     /* preload neighbours */
     [lbIndex + 1, lbIndex - 1].forEach(function (n) {
       var c = works[(n + works.length) % works.length];
@@ -1422,7 +1486,7 @@ a{color:inherit}
     lbImg.addEventListener('load', function () { lbImg.classList.remove('is-loading'); });
     lbImg.addEventListener('error', function () {
       lbImg.classList.remove('is-loading');
-      showToast('이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      showToast(tr('이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
     });
   }
 
@@ -1487,6 +1551,531 @@ a{color:inherit}
     });
   });
 
+  /* ---------------- i18n ---------------- */
+  var LANG_KEY = 'toraki-lang';
+  var USD_KRW = 1344;      /* 2026-12-18 기준 1 USD ≈ 1,344 KRW */
+  var JPY_KRW = 8.345;     /* 2026-12-18 기준 1 JPY ≈ 8.345 KRW (100 JPY ≈ 834.5 KRW) */
+  var lang = 'ko';
+  var I18N = {
+    en: {
+  "본문으로 건너뛰기": "Skip to content",
+  "신규 의뢰 접수 중": "Open for commissions",
+  "의뢰하기": "Hire Me",
+  "안녕하세요,": "Hello, I'm",
+  "일러스트레이터": "illustrator",
+  "입니다": "",
+  "서브컬처 캐릭터와 배경을 한 장에 담는 풀CG를 그립니다. 방송 커버곡, 굿즈, 프로필, 웹소설 표지까지 — 캐릭터의 매력과 원하는 분위기를 고해상도 일러스트로 전해 드립니다.": "I create full-CG illustrations that bring subculture characters and their backgrounds together in a single piece. From song covers and goods to profile icons and web novel covers — I deliver your character's charm and the mood you want in high-resolution artwork.",
+  "· 팔로워 2.6만": "· 26K followers",
+  "· 92작품+": "· 92+ works",
+  "아트머그": "Artmug",
+  "· 문의 답변율 100%": "· 100% reply rate",
+  "예상 견적 계산하기": "Estimate Your Quote",
+  "포트폴리오 보기": "View Portfolio",
+  "타입·옵션으로 금액 계산": "Configure type & options for a quote",
+  "평균 7 ~ 8일": "7–8 days on average",
+  "수정 2회 포함": "2 revisions included",
+  "작업 기간": "Turnaround",
+  "중간 과정마다 진행 상황 안내": "Progress updates at every stage",
+  "기본 규격": "Format",
+  "가로 3000px 이상 고해상도": "High-res, 3000px+ wide",
+  "수정 횟수": "Revisions",
+  "총 2회": "2 in total",
+  "러프 1회 + 완성 80~90% 1회": "1 at rough + 1 at 80–90% finish",
+  "연락 가능 시간": "Hours",
+  "평일 20:00 ~ 23:30": "Weekdays 20:00–23:30",
+  "주말 AM 06:00 ~ PM 11:30": "Weekends 06:00–23:30",
+  "선별 작업": "Selected Works",
+  "방송 커버곡·굿즈·오리지널 캐릭터 작업 중 9점을 골랐습니다. 이미지를 누르면 크게 볼 수 있습니다.": "Nine highlights from broadcast covers, goods, and original character work. Click any thumbnail to view it large.",
+  "격자": "Grid",
+  "가로": "Row",
+  "클릭하여 크게 보기": "Click to enlarge",
+  "작업 타입": "Commission Types",
+  "표현 범위에 따라 네 가지로 나뉩니다. 탭을 눌러 권장 용도와 작업 범위를 확인해 보세요.": "Four types based on how much of the character is shown. Tap a tab to check recommended uses and what's included.",
+  "두상": "Headshot",
+  "흉상": "Bust-up",
+  "반신": "Half-body",
+  "전신": "Full-body",
+  "어깨 위": "above the shoulders",
+  "얼굴과 표정, 눈빛에 집중한 클로즈업 타입입니다. 캐릭터의 인상을 가장 선명하게 보여 줄 수 있어 프로필과 방송 대기화면에 잘 어울립니다.": "A close-up focused on the face, expression, and gaze. It shows your character's impression most vividly and pairs perfectly with profile icons and stream BRB screens.",
+  "이 타입으로 견적 내기": "Get a quote for this type",
+  "권장 용도": "Recommended for",
+  "프로필": "Profile",
+  "방송 대기화면": "Stream BRB screen",
+  "아이콘": "Icons",
+  "스티커": "Stickers",
+  "작업 범위": "What's included",
+  "어깨 위까지, 얼굴과 표정 중심": "Up to the shoulders, focused on the face and expression",
+  "눈빛·표정 디테일": "Detailed eyes and expression",
+  "단색 또는 심플한 그라데이션 배경": "Solid color or simple gradient background",
+  "가슴 라인": "to the chest",
+  "의상과 손동작까지 담아 캐릭터의 분위기를 한눈에 전달합니다. 얼굴과 의상을 함께 보여 줄 수 있어 가장 무난하게 쓰이는 타입입니다.": "Captures the outfit and hand gestures to convey the character's vibe at a glance. Showing both face and outfit makes this the most versatile, go-to choice.",
+  "방송 화면": "Stream overlay",
+  "SNS 프로필": "Social profile",
+  "굿즈": "Goods",
+  "커미션 기본": "Standard commission",
+  "가슴 라인까지": "Up to the chest line",
+  "상반신 의상과 손동작": "Upper-body outfit and hand gestures",
+  "허리 ~ 골반": "waist to hips",
+  "상반신 전체와 팔, 소품까지 구도에 여유가 있어 장면을 만들기 좋습니다. 커버곡 일러스트나 굿즈처럼 화면을 채우는 그림에 어울립니다.": "With room for the upper body, arms, and props, it's great for building a full scene. A natural match for cover illustrations and goods that fill the frame.",
+  "커버곡 일러스트": "Cover illustration",
+  "웹소설 표지": "Web novel cover",
+  "방송 배경": "Stream background",
+  "허리 ~ 골반까지": "Waist to hips",
+  "양팔 포즈와 소품": "Both arms, pose, and props",
+  "배경은 옵션으로 추가": "Background available as an add-on",
+  "머리부터 발끝": "head to toe",
+  "포즈와 의상 전체를 담아 한 장의 완성된 CG로 만드는 타입입니다. 캐릭터의 전신과 분위기를 가장 풍부하게 보여 줄 수 있습니다.": "Packs the full pose and outfit into one complete CG illustration. It shows off your character's whole design and atmosphere in the richest detail.",
+  "키비주얼": "Key visual",
+  "커버곡": "Cover art",
+  "표지": "Book cover",
+  "머리부터 발끝까지": "Head to toe",
+  "포즈와 의상 전체": "Full pose and outfit",
+  "작업 과정": "Process",
+  "문의부터 완성까지 다섯 단계로 진행됩니다. 중간 과정마다 진행 상황을 안내드립니다.": "Five steps from inquiry to delivery. I'll keep you updated at every stage.",
+  "문의 및 신청": "Inquire & apply",
+  "아트머그나 메일로 용도·타입·자료를 보내 주세요. 아래 계산기로 신청서를 먼저 만들 수 있습니다.": "Send your use case, type, and references via Artmug or email. You can also generate a commission sheet with the calculator below first.",
+  "견적 확인 · 주문": "Confirm quote & order",
+  "금액과 일정을 확인한 뒤 주문을 진행합니다. 시작일과 마감일을 함께 정합니다.": "Once you're happy with the price and schedule, we proceed with your order and set the start and due dates together.",
+  "스케치 · 컬러러프": "Sketch & color rough",
+  "구도와 색감을 먼저 확인합니다. 이 단계에서 수정 1회가 포함됩니다.": "You check the composition and colors first. One revision is included at this stage.",
+  "완성 80 ~ 90%": "80–90% finish",
+  "디테일과 톤을 점검합니다. 마지막 수정 1회가 포함됩니다.": "We review the details and tones. The final revision is included here.",
+  "최종 완성 · 전달": "Final finish & delivery",
+  "JPG 300dpi 원본을 전달합니다. (가로 3000px 이상)": "You receive the final JPG at 300 dpi (3000px+ wide).",
+  "예상 견적 계산기": "Instant Quote Calculator",
+  "타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다.": "Pick a type and options to see an instant estimate — a commission sheet is generated automatically.",
+  "기본 타입": "Base type",
+  "추가 옵션": "Add-ons",
+  "배경 추가": "Add Background",
+  "캐릭터 뒤에 배경을 함께 그립니다.": "I'll paint a background behind the character.",
+  "배경 분리": "Separate Background Layer",
+  "배경을 따로 쓸 수 있게 작업합니다.": "Delivered so the background can be used separately.",
+  "팬 캐릭터 추가": "Chibi/Mascot Add-on",
+  "메인 캐릭터 옆에 작은 캐릭터를 더합니다.": "Adds a small chibi character beside the main character.",
+  "방송용": "Streaming/Broadcast Use",
+  "방송 화면·대기화면 규격으로 맞춥니다.": "Formatted to fit stream layouts and BRB screens.",
+  "상업용": "Commercial Use",
+  "사용 범위에 따라 별도 견적으로 안내합니다.": "Quoted separately depending on how it will be used.",
+  "별도 문의": "Contact for quote",
+  "인원 수": "Number of characters",
+  "2인 이상은 1인당 기본가로 계산됩니다. 한 화면에 여러 캐릭터를 그리는 경우 구도 난이도에 따라 금액이 조정될 수 있습니다.": "For two or more characters, the base price is charged per character. When several characters share one scene, the price may be adjusted depending on composition complexity.",
+  "예상 금액": "Estimated Total",
+  "상업용 라이선스는 별도 견적으로 안내드립니다.": "Commercial licenses are quoted separately.",
+  "표시 금액은 예상 견적입니다. 배경 복잡도·소품 수·구도에 따라 조정될 수 있습니다.": "This is an estimated quote. The final price may be adjusted depending on background complexity, number of props, and composition.",
+  "신청서 미리보기": "Commission Sheet Preview",
+  "자동 작성": "Auto-filled",
+  "양식 복사하기": "Copy Sheet",
+  "상업용·복잡한 배경": "Commercial use & complex backgrounds",
+  "은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며, 정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다.": " are quoted separately depending on difficulty. Estimates are for reference only; the exact price is confirmed after reviewing the character, composition, and references at inquiry.",
+  "자주 묻는 질문": "FAQ",
+  "신청 전에 확인하면 좋은 내용을 모았습니다.": "Useful things to know before you request.",
+  "어떤 타입을 골라야 할지 모르겠어요.": "I'm not sure which type to choose.",
+  "사용 용도를 알려 주시면 맞는 타입을 추천드립니다. 방송 대기화면·프로필은 두상·흉상, 커버곡·굿즈는 반신·전신이 잘 어울립니다.": "Tell me how you plan to use it and I'll recommend the right type. Headshot and Bust-up work well for stream BRB screens and profiles; Half-body and Full-body suit cover art and goods.",
+  "배경 추가와 배경 분리는 어떻게 다른가요?": "What's the difference between Add Background and Separate Background Layer?",
+  "배경 추가는 캐릭터 뒤에 배경을 함께 그리는 옵션이고, 배경 분리는 배경을 따로 쓸 수 있게 작업하는 옵션입니다. 사용할 곳을 말씀해 주시면 맞는 쪽으로 안내드립니다.": "Add Background means I paint a background behind the character. Separate Background Layer means the background is prepared so it can be used independently. Let me know where you'll use it and I'll guide you to the right option.",
+  "상업용으로 써도 되나요?": "Can I use it commercially?",
+  "상업적 이용은 별도 문의로 진행합니다. 사용 범위(굿즈 판매, 광고, 브랜드 사용 등)를 알려 주시면 그에 맞춰 견적을 드립니다.": "Commercial use is handled through a separate inquiry. Tell me the scope (goods sales, advertising, brand use, etc.) and I'll quote accordingly.",
+  "수정은 몇 번까지 가능한가요?": "How many revisions are included?",
+  "러프 1회, 완성 80~90% 단계 1회로 총 2회가 포함되어 있습니다. 이후 추가 수정은 난이도에 따라 추가금이 발생할 수 있습니다.": "Two revisions are included: one at the rough stage and one at the 80–90% finish stage. Additional revisions after that may incur an extra fee depending on complexity.",
+  "작업 기간은 얼마나 걸리나요?": "How long does it take?",
+  "평균 7~8일입니다. 본업을 병행하고 있어 시작 시점과 중간 단계마다 순차적으로 연락드립니다.": "About 7–8 days on average. I work alongside a day job, so I'll contact you at the start and after each milestone.",
+  "일정이 급한데 가능할까요?": "I need it urgently — is that possible?",
+  "일정에 여유가 있는 경우 빠른 마감도 가능합니다. 문의할 때 희망 마감일을 함께 적어 주세요.": "If my schedule allows, I can accommodate a rush deadline. Please include your preferred due date when you inquire.",
+  "유의사항": "Please Note",
+  "저작권 및 공개": "Copyright & Sharing",
+  "모든 작업물의 저작권은 작가(Toraki / tree2)에게 있으며, 완성 후 포트폴리오로 공개될 수 있습니다. 비공개를 원하시면 신청 시 말씀해 주세요.": "All artwork is copyrighted by the artist (Toraki / tree2) and may be shared in the portfolio after completion. Let me know at the time of request if you'd like it kept private.",
+  "작업 일정": "Schedule",
+  "본업을 병행하고 있어 시작 시점과 중간 진행 단계마다 순차적으로 연락드립니다. (평균 7~8일)": "I work alongside a day job and will contact you at the start and after each stage. (7–8 days on average)",
+  "추가금 안내": "Extra Fees",
+  "복잡한 배경, 소품, 화려한 장신구 등은 난이도에 따라 추가금이 발생할 수 있습니다.": "Complex backgrounds, props, elaborate accessories, and similar details may incur an extra fee depending on difficulty.",
+  "피드백 안내": "Feedback",
+  "수정사항이나 추가 요청은 한 번에 모아서 말씀해 주시면 더 빠르고 정확하게 반영할 수 있습니다.": "Sending your revision notes or extra requests all at once helps me apply them faster and more accurately.",
+  "문의 · 신청": "Inquire & Order",
+  "아트머그에서 주문하시면 진행 상황과 수정 요청을 한 곳에서 관리할 수 있습니다.": "Ordering through Artmug lets you track progress and send revision requests all in one place.",
+  "작업을 시작해 볼까요?": "Shall we start your commission?",
+  "캐릭터와 참고 자료, 원하는 분위기를 보내 주세요. 예상 금액은 위 계산기로 먼저 확인할 수 있습니다.": "Send me your character, references, and the mood you have in mind. You can check an estimated price with the calculator above first.",
+  "아트머그에서 신청하기": "Request on Artmug",
+  "2.6만 팔로워 · 최근 작업 소식": "26K followers · latest work updates",
+  "92작품 · 작업 아카이브": "92 works · artwork archive",
+  "이메일": "Email",
+  "평일 20:00 ~ 23:30 · 주말 AM 06:00 ~ PM 11:30": "Weekdays 20:00–23:30 · Weekends 06:00–23:30",
+  "← → 이동 · ESC 닫기": "← → to navigate · ESC to close",
+  "맨 위로 이동": "Back to top",
+  "섹션 바로가기": "Section navigation",
+  "섹션 바로가기 (모바일)": "Section navigation (mobile)",
+  "Toraki(tree2) 일러스트 — 노을 지는 바다를 배경으로 앉아 있는 캐릭터": "Toraki (tree2) illustration — a character sitting by the sea at sunset",
+  "포트폴리오 보기 방식": "Portfolio layout",
+  "작업 타입 선택": "Select commission type",
+  "인원 줄이기": "Decrease characters",
+  "인원 늘리기": "Increase characters",
+  "예상 견적과 신청서": "Estimated quote and commission sheet",
+  "자동 작성된 신청서": "Auto-generated commission sheet",
+  "작품 크게 보기": "View artwork large",
+  "닫기": "Close",
+  "이전 작품": "Previous artwork",
+  "다음 작품": "Next artwork",
+  "언어 선택": "Language",
+  "작품 이미지": "Artwork",
+  "신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.": "Commission sheet copied. Paste it into Artmug or an email.",
+  "복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.": "Couldn't copy automatically. Press and hold the sheet to copy it manually.",
+  "이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.": "Couldn't load the image. Please try again in a moment.",
+  "USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.": "USD/JPY prices are converted for reference only (as of Dec 18, 2026: 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW). The final quote may be adjusted for international payment fees and other charges."
+},
+    ja: {
+  "본문으로 건너뛰기": "本文へスキップ",
+  "신규 의뢰 접수 중": "新規依頼受付中",
+  "의뢰하기": "依頼する",
+  "안녕하세요,": "はじめまして、",
+  "일러스트레이터": "イラストレーターの",
+  "입니다": "です",
+  "서브컬처 캐릭터와 배경을 한 장에 담는 풀CG를 그립니다. 방송 커버곡, 굿즈, 프로필, 웹소설 표지까지 — 캐릭터의 매력과 원하는 분위기를 고해상도 일러스트로 전해 드립니다.": "サブカルチャーのキャラクターと背景を一枚に描き込むフルCGを制作しています。歌ってみたのカバーイラスト、グッズ、プロフィール、Web小説の表紙まで——キャラクターの魅力とお好みの雰囲気を高解像度のイラストでお届けします。",
+  "· 팔로워 2.6만": "· フォロワー2.6万人",
+  "· 92작품+": "· 92作品+",
+  "아트머그": "アートマグ",
+  "· 문의 답변율 100%": "· 返信率100%",
+  "예상 견적 계산하기": "見積もりを計算する",
+  "포트폴리오 보기": "ポートフォリオを見る",
+  "타입·옵션으로 금액 계산": "タイプ・オプションで金額を計算",
+  "평균 7 ~ 8일": "平均7〜8日",
+  "수정 2회 포함": "修正2回込み",
+  "작업 기간": "制作期間",
+  "중간 과정마다 진행 상황 안내": "各工程ごとに進捗をご報告",
+  "기본 규격": "基本仕様",
+  "가로 3000px 이상 고해상도": "横3000px以上の高解像度",
+  "수정 횟수": "修正回数",
+  "총 2회": "計2回",
+  "러프 1회 + 완성 80~90% 1회": "ラフ1回＋完成80〜90%時1回",
+  "연락 가능 시간": "連絡可能時間",
+  "평일 20:00 ~ 23:30": "平日 20:00〜23:30",
+  "주말 AM 06:00 ~ PM 11:30": "週末 06:00〜23:30",
+  "선별 작업": "厳選作品",
+  "방송 커버곡·굿즈·오리지널 캐릭터 작업 중 9점을 골랐습니다. 이미지를 누르면 크게 볼 수 있습니다.": "歌ってみたカバー・グッズ・オリジナルキャラクター作品から9点を厳選しました。サムネイルをクリックすると拡大表示できます。",
+  "격자": "グリッド",
+  "가로": "横並び",
+  "클릭하여 크게 보기": "クリックで拡大",
+  "작업 타입": "依頼タイプ",
+  "표현 범위에 따라 네 가지로 나뉩니다. 탭을 눌러 권장 용도와 작업 범위를 확인해 보세요.": "描写範囲によって4タイプに分かれています。タブを押して、おすすめの用途と制作範囲をご確認ください。",
+  "두상": "胸上",
+  "흉상": "バストアップ",
+  "반신": "半身",
+  "전신": "全身",
+  "어깨 위": "肩まで",
+  "얼굴과 표정, 눈빛에 집중한 클로즈업 타입입니다. 캐릭터의 인상을 가장 선명하게 보여 줄 수 있어 프로필과 방송 대기화면에 잘 어울립니다.": "顔・表情・瞳の印象にフォーカスしたクローズアップタイプです。キャラクターの印象をいちばん鮮やかに伝えられるので、プロフィールや配信の待機画面にぴったりです。",
+  "이 타입으로 견적 내기": "このタイプで見積もる",
+  "권장 용도": "おすすめ用途",
+  "프로필": "プロフィール",
+  "방송 대기화면": "配信待機画面",
+  "아이콘": "アイコン",
+  "스티커": "スタンプ",
+  "작업 범위": "制作範囲",
+  "어깨 위까지, 얼굴과 표정 중심": "肩から上、顔と表情を中心に",
+  "눈빛·표정 디테일": "瞳・表情のディテール",
+  "단색 또는 심플한 그라데이션 배경": "単色またはシンプルなグラデーション背景",
+  "가슴 라인": "胸のラインまで",
+  "의상과 손동작까지 담아 캐릭터의 분위기를 한눈에 전달합니다. 얼굴과 의상을 함께 보여 줄 수 있어 가장 무난하게 쓰이는 타입입니다.": "衣装や手の動きまで描き込み、キャラクターの雰囲気を一目で伝えます。顔と衣装を一緒に見せられる、もっとも定番のタイプです。",
+  "방송 화면": "配信画面",
+  "SNS 프로필": "SNSプロフィール",
+  "굿즈": "グッズ",
+  "커미션 기본": "コミッション定番",
+  "가슴 라인까지": "胸のラインまで",
+  "상반신 의상과 손동작": "上半身の衣装と手の動き",
+  "허리 ~ 골반": "腰〜ヒップ",
+  "상반신 전체와 팔, 소품까지 구도에 여유가 있어 장면을 만들기 좋습니다. 커버곡 일러스트나 굿즈처럼 화면을 채우는 그림에 어울립니다.": "上半身全体に腕や小道具まで入れられる余裕のある構図で、シーンづくりに最適です。歌ってみたカバーやグッズなど、画面いっぱいに魅せるイラストに合います。",
+  "커버곡 일러스트": "歌ってみたカバー",
+  "웹소설 표지": "Web小説表紙",
+  "방송 배경": "配信背景",
+  "허리 ~ 골반까지": "腰〜ヒップまで",
+  "양팔 포즈와 소품": "両腕のポーズと小道具",
+  "배경은 옵션으로 추가": "背景はオプションで追加可能",
+  "머리부터 발끝": "頭の先からつま先まで",
+  "포즈와 의상 전체를 담아 한 장의 완성된 CG로 만드는 타입입니다. 캐릭터의 전신과 분위기를 가장 풍부하게 보여 줄 수 있습니다.": "ポーズと衣装の全体を描き切り、一枚の完成CGに仕上げるタイプです。キャラクターの全身と雰囲気をいちばん豊かに見せられます。",
+  "키비주얼": "キービジュアル",
+  "커버곡": "カバーイラスト",
+  "표지": "表紙",
+  "머리부터 발끝까지": "頭の先からつま先まで",
+  "포즈와 의상 전체": "ポーズと衣装の全体",
+  "작업 과정": "制作の流れ",
+  "문의부터 완성까지 다섯 단계로 진행됩니다. 중간 과정마다 진행 상황을 안내드립니다.": "お問い合わせから完成まで5ステップで進めます。各工程ごとに進捗をお知らせします。",
+  "문의 및 신청": "お問い合わせ・申し込み",
+  "아트머그나 메일로 용도·타입·자료를 보내 주세요. 아래 계산기로 신청서를 먼저 만들 수 있습니다.": "アートマグまたはメールで、用途・タイプ・資料をお送りください。下の計算機で先に申請書を作成することもできます。",
+  "견적 확인 · 주문": "見積もり確認・ご注文",
+  "금액과 일정을 확인한 뒤 주문을 진행합니다. 시작일과 마감일을 함께 정합니다.": "金額とスケジュールをご確認のうえ、ご注文を進めます。開始日と締め切り日を一緒に決めます。",
+  "스케치 · 컬러러프": "スケッチ・カララフ",
+  "구도와 색감을 먼저 확인합니다. 이 단계에서 수정 1회가 포함됩니다.": "構図と色味を先にご確認いただきます。この段階で修正1回が含まれます。",
+  "완성 80 ~ 90%": "完成80〜90%",
+  "디테일과 톤을 점검합니다. 마지막 수정 1회가 포함됩니다.": "細部とトーンをチェックします。最後の修正1回が含まれます。",
+  "최종 완성 · 전달": "最終仕上げ・お届け",
+  "JPG 300dpi 원본을 전달합니다. (가로 3000px 이상)": "JPG 300dpiの原本をお渡しします（横3000px以上）。",
+  "예상 견적 계산기": "見積もりシミュレーター",
+  "타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다.": "タイプとオプションを選ぶと概算金額がすぐに計算され、申請フォームが自動で作成されます。",
+  "기본 타입": "基本タイプ",
+  "추가 옵션": "追加オプション",
+  "배경 추가": "背景追加",
+  "캐릭터 뒤에 배경을 함께 그립니다.": "キャラクターの後ろに背景も描き込みます。",
+  "배경 분리": "背景透過・レイヤー分け",
+  "배경을 따로 쓸 수 있게 작업합니다.": "背景を別で使えるようにデータを分けてお渡しします。",
+  "팬 캐릭터 추가": "ミニキャラ追加",
+  "메인 캐릭터 옆에 작은 캐릭터를 더합니다.": "メインキャラクターの隣に小さなキャラクターを追加します。",
+  "방송용": "配信用途",
+  "방송 화면·대기화면 규격으로 맞춥니다.": "配信画面・待機画面のサイズに合わせて仕上げます。",
+  "상업용": "商用利用",
+  "사용 범위에 따라 별도 견적으로 안내합니다.": "使用範囲に応じて別途お見積もりをご案内します。",
+  "별도 문의": "別途お問い合わせ",
+  "인원 수": "人数",
+  "2인 이상은 1인당 기본가로 계산됩니다. 한 화면에 여러 캐릭터를 그리는 경우 구도 난이도에 따라 금액이 조정될 수 있습니다.": "2名以上の場合は1名ごとに基本料金が加算されます。1枚に複数キャラクターを描く場合、構図の難易度に応じて金額が調整されることがあります。",
+  "예상 금액": "概算金額",
+  "상업용 라이선스는 별도 견적으로 안내드립니다.": "商用ライセンスは別途お見積もりをご案内します。",
+  "표시 금액은 예상 견적입니다. 배경 복잡도·소품 수·구도에 따라 조정될 수 있습니다.": "表示金額は概算見積もりです。背景の複雑さ・小道具の数・構図により調整される場合があります。",
+  "신청서 미리보기": "申請フォーム プレビュー",
+  "자동 작성": "自動作成",
+  "양식 복사하기": "フォームをコピー",
+  "상업용·복잡한 배경": "商用利用・複雑な背景",
+  "은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며, 정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다.": "は難易度に応じて別途お見積もりをご案内します。概算金額は参考値で、正確な金額はお問い合わせ時にキャラクター・構図・資料を確認したうえで確定します。",
+  "자주 묻는 질문": "よくある質問",
+  "신청 전에 확인하면 좋은 내용을 모았습니다.": "ご依頼前に確認しておきたい内容をまとめました。",
+  "어떤 타입을 골라야 할지 모르겠어요.": "どのタイプを選べばいいか分かりません。",
+  "사용 용도를 알려 주시면 맞는 타입을 추천드립니다. 방송 대기화면·프로필은 두상·흉상, 커버곡·굿즈는 반신·전신이 잘 어울립니다.": "用途をお教えいただければ、最適なタイプをおすすめします。配信待機画面・プロフィールには胸上・バストアップ、カバーイラスト・グッズには半身・全身がよく合います。",
+  "배경 추가와 배경 분리는 어떻게 다른가요?": "背景追加と背景透過・レイヤー分けはどう違いますか？",
+  "배경 추가는 캐릭터 뒤에 배경을 함께 그리는 옵션이고, 배경 분리는 배경을 따로 쓸 수 있게 작업하는 옵션입니다. 사용할 곳을 말씀해 주시면 맞는 쪽으로 안내드립니다.": "背景追加はキャラクターの後ろに背景も一緒に描くオプションで、背景透過・レイヤー分けは背景を別で使えるように制作するオプションです。使用用途をお知らせいただければ、適したほうをご案内します。",
+  "상업용으로 써도 되나요?": "商用利用はできますか？",
+  "상업적 이용은 별도 문의로 진행합니다. 사용 범위(굿즈 판매, 광고, 브랜드 사용 등)를 알려 주시면 그에 맞춰 견적을 드립니다.": "商用利用は別途お問い合わせにて承ります。使用範囲（グッズ販売・広告・ブランド利用など）をお知らせいただければ、それに合わせてお見積もりします。",
+  "수정은 몇 번까지 가능한가요?": "修正は何回まで可能ですか？",
+  "러프 1회, 완성 80~90% 단계 1회로 총 2회가 포함되어 있습니다. 이후 추가 수정은 난이도에 따라 추가금이 발생할 수 있습니다.": "ラフ1回、完成80〜90%の段階で1回、計2回が含まれています。それ以降の追加修正は難易度に応じて追加料金が発生する場合があります。",
+  "작업 기간은 얼마나 걸리나요?": "制作期間はどのくらいかかりますか？",
+  "평균 7~8일입니다. 본업을 병행하고 있어 시작 시점과 중간 단계마다 순차적으로 연락드립니다.": "平均7〜8日です。本業と並行しているため、開始時と各工程ごとに順次ご連絡します。",
+  "일정이 급한데 가능할까요?": "納期が急ぎなのですが、間に合いますか？",
+  "일정에 여유가 있는 경우 빠른 마감도 가능합니다. 문의할 때 희망 마감일을 함께 적어 주세요.": "スケジュールに余裕がある場合は、短納期にも対応できます。お問い合わせの際に希望納期もあわせてご記入ください。",
+  "유의사항": "注意事項",
+  "저작권 및 공개": "著作権・公開について",
+  "모든 작업물의 저작권은 작가(Toraki / tree2)에게 있으며, 완성 후 포트폴리오로 공개될 수 있습니다. 비공개를 원하시면 신청 시 말씀해 주세요.": "すべての制作物の著作権は作家（Toraki / tree2）に帰属し、完成後にポートフォリオとして公開される場合があります。非公開をご希望の際はご依頼時にお知らせください。",
+  "작업 일정": "制作スケジュール",
+  "본업을 병행하고 있어 시작 시점과 중간 진행 단계마다 순차적으로 연락드립니다. (평균 7~8일)": "本業と並行しているため、開始時と各進行段階で順次ご連絡します。（平均7〜8日）",
+  "추가금 안내": "追加料金について",
+  "복잡한 배경, 소품, 화려한 장신구 등은 난이도에 따라 추가금이 발생할 수 있습니다.": "複雑な背景・小道具・華やかな装飾品などは、難易度に応じて追加料金が発生する場合があります。",
+  "피드백 안내": "フィードバックについて",
+  "수정사항이나 추가 요청은 한 번에 모아서 말씀해 주시면 더 빠르고 정확하게 반영할 수 있습니다.": "修正点や追加のご要望は一度にまとめてお伝えいただくと、より早く正確に反映できます。",
+  "문의 · 신청": "お問い合わせ・ご依頼",
+  "아트머그에서 주문하시면 진행 상황과 수정 요청을 한 곳에서 관리할 수 있습니다.": "アートマグでご注文いただくと、進行状況と修正依頼を一か所で管理できます。",
+  "작업을 시작해 볼까요?": "制作を始めてみませんか？",
+  "캐릭터와 참고 자료, 원하는 분위기를 보내 주세요. 예상 금액은 위 계산기로 먼저 확인할 수 있습니다.": "キャラクターと参考資料、ご希望の雰囲気をお送りください。概算金額は上の計算機で先にご確認いただけます。",
+  "아트머그에서 신청하기": "アートマグで依頼する",
+  "2.6만 팔로워 · 최근 작업 소식": "フォロワー2.6万人・最新作のお知らせ",
+  "92작품 · 작업 아카이브": "92作品・作品アーカイブ",
+  "이메일": "メール",
+  "평일 20:00 ~ 23:30 · 주말 AM 06:00 ~ PM 11:30": "平日 20:00〜23:30・週末 06:00〜23:30",
+  "← → 이동 · ESC 닫기": "← → で移動・ESC で閉じる",
+  "맨 위로 이동": "ページ上部へ",
+  "섹션 바로가기": "セクションへ移動",
+  "섹션 바로가기 (모바일)": "セクションへ移動（モバイル）",
+  "Toraki(tree2) 일러스트 — 노을 지는 바다를 배경으로 앉아 있는 캐릭터": "Toraki（tree2）のイラスト — 夕暮れの海を背景に座るキャラクター",
+  "포트폴리오 보기 방식": "ポートフォリオの表示切り替え",
+  "작업 타입 선택": "依頼タイプを選択",
+  "인원 줄이기": "人数を減らす",
+  "인원 늘리기": "人数を増やす",
+  "예상 견적과 신청서": "概算見積もりと申請フォーム",
+  "자동 작성된 신청서": "自動作成された申請フォーム",
+  "작품 크게 보기": "作品を拡大表示",
+  "닫기": "閉じる",
+  "이전 작품": "前の作品",
+  "다음 작품": "次の作品",
+  "언어 선택": "言語",
+  "작품 이미지": "作品画像",
+  "신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.": "申請フォームをコピーしました。アートマグまたはメールに貼り付けてください。",
+  "복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.": "コピーできませんでした。申請フォームを長押しして直接コピーしてください。",
+  "이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.": "画像を読み込めませんでした。しばらくしてからもう一度お試しください。",
+  "USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.": "米ドル・円の価格は参考用の換算額です（2026年12月18日時点：1 USD ≈ 1,344 KRW、100 JPY ≈ 834 KRW）。海外決済手数料などにより、最終見積もり時に調整される場合があります。"
+}
+  };
+
+  var LOC = {
+    ko: {
+      htmlLang: 'ko',
+      docTitle: 'Toraki (tree2) · 일러스트 커미션 | COMMISSION',
+      metaDesc: '일러스트레이터 Toraki(tree2)의 개인 커미션 사이트. 두상 5만 원부터, 배경 일체형 풀CG·방송 커버곡·굿즈·표지 작업. 실시간 예상 견적과 신청서 양식을 제공합니다.',
+      ogTitle: 'Toraki (tree2) · 일러스트 커미션',
+      ogDesc: '서브컬처 캐릭터와 배경을 한 장에 담는 풀CG. 두상 5만 원부터, 평균 7~8일, 수정 2회 포함.',
+      ogLocale: 'ko_KR',
+      currency: function (v) { return v.toLocaleString('ko-KR') + '원'; },
+      floatPrice: function (name, price) { return name + ' ' + price + ' ~'; },
+      people: function (n) { return n + '명'; },
+      peopleSuffix: function (n) { return ' × ' + n + '인'; },
+      sheet: {
+        title: '[Toraki (tree2) 커미션 신청서]',
+        usage: '1. 사용 용도', type: '2. 신청 타입', people: '3. 인원 수', opts: '4. 추가 옵션', total: '5. 예상 금액',
+        none: '없음', sep: ' : ',
+        usageLabels: { noncommercial: '비상업용', broadcast: '방송용', commercial: '상업용(별도 협의)', both: '방송용 · 상업용(별도 협의)' },
+        commercialExtra: ' (+ 상업용 별도 협의)',
+        baseLine: function (typeLabel, peopleSuffix, amount) { return '   · 기본 ' + typeLabel + peopleSuffix + ' ' + amount; },
+        optLine: function (label, val) { return '   · ' + label + ' ' + val; },
+        optNull: function (label) { return label + ' 별도 문의'; },
+        charRef: '6. 캐릭터 및 참고 자료 : (외형 · 의상 · 표정 · 분위기 / 이미지 첨부)',
+        req: '7. 구도 및 요청사항 : (포즈 · 시선 · 원하는 분위기)',
+        deadline: '8. 희망 마감일 : '
+      }
+    },
+    en: {
+      htmlLang: 'en',
+      docTitle: 'Toraki (tree2) · Illustration Commission | COMMISSION',
+      metaDesc: 'Personal commission site of illustrator Toraki (tree2). Full CG with integrated backgrounds from $37, plus broadcast covers, goods, and book covers. Instant quote estimates and a ready-made commission sheet included.',
+      ogTitle: 'Toraki (tree2) · Illustration Commission',
+      ogDesc: 'Full-CG illustrations uniting subculture characters with their backgrounds. Headshot from $37, 7–8 days on average, 2 revisions included.',
+      ogLocale: 'en_US',
+      currency: function (v) { return '$' + v.toLocaleString('en-US'); },
+      floatPrice: function (name, price) { return name + ' from ' + price; },
+      people: function (n) { return n + (n === 1 ? ' character' : ' characters'); },
+      peopleSuffix: function (n) { return ' × ' + n; },
+      sheet: {
+        title: '[Toraki (tree2) Commission Sheet]',
+        usage: '1. Usage', type: '2. Type', people: '3. Characters', opts: '4. Add-ons', total: '5. Estimated Total',
+        none: 'None', sep: ': ',
+        usageLabels: { noncommercial: 'Non-commercial', broadcast: 'Streaming use', commercial: 'Commercial (separate quote)', both: 'Streaming · Commercial (separate quote)' },
+        commercialExtra: ' (+ commercial license quoted separately)',
+        baseLine: function (typeLabel, peopleSuffix, amount) { return '   · Base: ' + typeLabel + peopleSuffix + ' ' + amount; },
+        optLine: function (label, val) { return '   · ' + label + ' ' + val; },
+        optNull: function (label) { return label + ' (quoted separately)'; },
+        charRef: '6. Character & References: (Appearance · Outfit · Expression · Mood / attach images)',
+        req: '7. Composition & Requests: (Pose · Gaze · Preferred Mood)',
+        deadline: '8. Preferred Deadline: '
+      }
+    },
+    ja: {
+      htmlLang: 'ja',
+      docTitle: 'Toraki (tree2) · イラストコミッション | COMMISSION',
+      metaDesc: 'イラストレーター Toraki（tree2）の個人コミッションサイト。胸上 ¥6,000〜、背景一体型フルCG・歌ってみたカバー・グッズ・表紙制作。リアルタイムの概算見積もりと申請フォームをご用意しています。',
+      ogTitle: 'Toraki (tree2) · イラストコミッション',
+      ogDesc: 'サブカルチャーのキャラクターと背景を一枚に描くフルCG。胸上 ¥6,000〜、平均7〜8日、修正2回込み。',
+      ogLocale: 'ja_JP',
+      currency: function (v) { return '¥' + v.toLocaleString('ja-JP'); },
+      floatPrice: function (name, price) { return name + ' ' + price + '〜'; },
+      people: function (n) { return n + '名'; },
+      peopleSuffix: function (n) { return ' × ' + n + '名'; },
+      sheet: {
+        title: '[Toraki (tree2) コミッション申請フォーム]',
+        usage: '1. 使用用途', type: '2. 依頼タイプ', people: '3. 人数', opts: '4. 追加オプション', total: '5. 概算金額',
+        none: 'なし', sep: '：',
+        usageLabels: { noncommercial: '非商用', broadcast: '配信用途', commercial: '商用（別途相談）', both: '配信用途・商用（別途相談）' },
+        commercialExtra: '（＋商用は別途お見積もり）',
+        baseLine: function (typeLabel, peopleSuffix, amount) { return '   · 基本 ' + typeLabel + peopleSuffix + ' ' + amount; },
+        optLine: function (label, val) { return '   · ' + label + ' ' + val; },
+        optNull: function (label) { return label + '（別途お見積もり）'; },
+        charRef: '6. キャラクター・参考資料：（外見・衣装・表情・雰囲気／画像添付）',
+        req: '7. 構図・ご要望：（ポーズ・視線・希望の雰囲気）',
+        deadline: '8. 希望納期：'
+      }
+    }
+  };
+
+  function tr(ko) {
+    if (lang === 'ko') return ko;
+    var d = I18N[lang];
+    return (d && Object.prototype.hasOwnProperty.call(d, ko)) ? d[ko] : ko;
+  }
+  function hasHangul(s) { return /[\uac00-\ud7a3]/.test(s); }
+  function conv(krw) {
+    if (lang === 'en') return Math.round(krw / USD_KRW);
+    if (lang === 'ja') return Math.round(krw / JPY_KRW / 100) * 100;
+    return krw;
+  }
+  function fmtAmt(v) { return LOC[lang].currency(v); }
+  function money(krw) { return fmtAmt(conv(krw)); }
+
+  var textNodes = [];
+  var attrSnaps = [];
+  function collectTextNodes() {
+    if (!document.createTreeWalker) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentNode;
+        if (!p || p.nodeType !== 1) return NodeFilter.FILTER_REJECT;
+        var tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('[data-dyn]')) return NodeFilter.FILTER_REJECT;
+        if (!hasHangul(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var raw = n.nodeValue;
+      var lead = (raw.match(/^\s*/) || [''])[0];
+      var trail = (raw.match(/\s*$/) || [''])[0];
+      var key = raw.replace(/\s+/g, ' ').trim();
+      n.__i18n = { raw: raw, lead: lead, trail: trail, key: key };
+      textNodes.push(n);
+    }
+  }
+  function collectAttrs() {
+    $$('[aria-label],[alt],[title],[placeholder]').forEach(function (el) {
+      if (el.closest && el.closest('[data-no-i18n]')) return;
+      ['aria-label', 'alt', 'title', 'placeholder'].forEach(function (attr) {
+        var v = el.getAttribute(attr);
+        if (v && hasHangul(v)) attrSnaps.push({ el: el, attr: attr, raw: v, key: v.replace(/\s+/g, ' ').trim() });
+      });
+    });
+  }
+  function trAttr(key) {
+    if (lang === 'ko') return key;
+    var d = I18N[lang];
+    if (d && Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+    var m;
+    if ((m = key.match(/^작품 (\d+) 크게 보기$/))) {
+      return lang === 'en' ? 'View artwork ' + m[1] + ' larger' : '作品' + m[1] + 'を拡大表示';
+    }
+    if ((m = key.match(/^Toraki\(tree2\) 일러스트 포트폴리오 (\d+)$/))) {
+      return lang === 'en' ? 'Toraki (tree2) illustration portfolio ' + m[1] : 'Toraki（tree2）イラストポートフォリオ ' + m[1];
+    }
+    return key;
+  }
+  function applyLanguage(code) {
+    lang = code;
+    var loc = LOC[lang];
+    document.documentElement.lang = loc.htmlLang;
+    document.title = loc.docTitle;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', loc.metaDesc);
+    var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', loc.ogTitle);
+    var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', loc.ogDesc);
+    var ol = document.querySelector('meta[property="og:locale"]'); if (ol) ol.setAttribute('content', loc.ogLocale);
+    textNodes.forEach(function (n) {
+      var t = n.__i18n;
+      if (lang === 'ko') { n.nodeValue = t.raw; return; }
+      n.nodeValue = t.lead + tr(t.key) + t.trail;
+    });
+    attrSnaps.forEach(function (a) {
+      a.el.setAttribute(a.attr, lang === 'ko' ? a.raw : trAttr(a.key));
+    });
+    $$('.lang-btn').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  }
+  function normLang(v) {
+    if (!v) return '';
+    v = String(v).toLowerCase();
+    if (v === 'ko' || v === 'kr') return 'ko';
+    if (v === 'en') return 'en';
+    if (v === 'ja' || v === 'jp') return 'ja';
+    return '';
+  }
+  $$('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.getAttribute('data-lang');
+      if (!code || code === lang) return;
+      try { window.localStorage.setItem(LANG_KEY, code); } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        if (code === 'ko') { url.searchParams.delete('lang'); } else { url.searchParams.set('lang', code); }
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+      applyLanguage(code);
+    });
+  });
+  var initLang = '';
+  try { initLang = normLang(new URLSearchParams(window.location.search).get('lang')); } catch (e) {}
+  if (!initLang) { try { initLang = normLang(window.localStorage.getItem(LANG_KEY)); } catch (e) {} }
+  if (!initLang) initLang = 'ko';
+
   /* ---------------- calculator ---------------- */
   var TYPES = {
     head: { label: '두상', price: 50000 },
@@ -1495,11 +2084,11 @@ a{color:inherit}
     full: { label: '전신', price: 100000 }
   };
   var OPTIONS = {
-    bg: { label: '배경 추가', price: 40000 },
-    split: { label: '배경 분리', price: 10000 },
-    fan: { label: '팬 캐릭터 추가', price: 10000 },
-    broadcast: { label: '방송용', price: 50000 },
-    commercial: { label: '상업용', price: null }
+    bg: { key: 'bg', label: '배경 추가', price: 40000 },
+    split: { key: 'split', label: '배경 분리', price: 10000 },
+    fan: { key: 'fan', label: '팬 캐릭터 추가', price: 10000 },
+    broadcast: { key: 'broadcast', label: '방송용', price: 50000 },
+    commercial: { key: 'commercial', label: '상업용', price: null }
   };
   var typeInputs = $$('input[name="ctype"]');
   var optInputs = $$('input[name="opt"]');
@@ -1511,8 +2100,6 @@ a{color:inherit}
   var commercialBadge = $('#commercialBadge');
   var people = 1;
 
-  function fmt(n) { return n.toLocaleString('ko-KR'); }
-
   function getState() {
     var checked = typeInputs.filter(function (i) { return i.checked; })[0];
     var key = checked ? checked.value : 'head';
@@ -1521,13 +2108,15 @@ a{color:inherit}
       .filter(function (i) { return i.checked; })
       .map(function (i) { return OPTIONS[i.value]; })
       .filter(Boolean);
-    var base = type.price * people;
+    var base = conv(type.price) * people;
     var total = base;
     var commercial = false;
+    var optConv = [];
     opts.forEach(function (o) {
-      if (o.price === null) { commercial = true; } else { total += o.price; }
+      if (o.price === null) { commercial = true; optConv.push(null); }
+      else { var amount = conv(o.price); optConv.push(amount); total += amount; }
     });
-    return { type: type, opts: opts, base: base, total: total, commercial: commercial };
+    return { type: type, opts: opts, optConv: optConv, base: base, total: total, commercial: commercial };
   }
 
   function syncCards() {
@@ -1542,15 +2131,15 @@ a{color:inherit}
   function buildBreakdown(s) {
     var rows = [];
     rows.push({
-      label: s.type.label + (people > 1 ? ' × ' + people + '인' : ''),
+      label: tr(s.type.label) + (people > 1 ? LOC[lang].peopleSuffix(people) : ''),
       value: s.base,
       plus: false,
       muted: false
     });
-    s.opts.forEach(function (o) {
+    s.opts.forEach(function (o, i) {
       rows.push({
-        label: o.label,
-        value: o.price,
+        label: tr(o.label),
+        value: s.optConv[i],
         plus: true,
         muted: o.price === null
       });
@@ -1559,43 +2148,53 @@ a{color:inherit}
   }
 
   function buildSheet(s) {
-    var usage = '비상업용';
+    var L = LOC[lang].sheet;
+    var usageKey = 'noncommercial';
     var hasBroadcast = false;
-    s.opts.forEach(function (o) { if (o.label === '방송용') hasBroadcast = true; });
-    if (hasBroadcast && s.commercial) usage = '방송용 · 상업용(별도 협의)';
-    else if (s.commercial) usage = '상업용(별도 협의)';
-    else if (hasBroadcast) usage = '방송용';
+    s.opts.forEach(function (o) { if (o.key === 'broadcast') hasBroadcast = true; });
+    if (hasBroadcast && s.commercial) usageKey = 'both';
+    else if (s.commercial) usageKey = 'commercial';
+    else if (hasBroadcast) usageKey = 'broadcast';
 
-    var optNames = s.opts.map(function (o) { return o.label; });
+    var optNames = s.opts.map(function (o) { return tr(o.label); });
+    var peopleText = LOC[lang].people(people);
+    var peopleSuffix = people > 1 ? LOC[lang].peopleSuffix(people) : '';
     var lines = [
-      '[Toraki (tree2) 커미션 신청서]',
+      L.title,
       '',
-      '1. 사용 용도 : ' + usage,
-      '2. 신청 타입 : ' + s.type.label,
-      '3. 인원 수 : ' + people + '명',
-      '4. 추가 옵션 : ' + (optNames.length ? optNames.join(', ') : '없음'),
-      '5. 예상 금액 : ' + fmt(s.total) + '원' + (s.commercial ? ' (+ 상업용 별도 협의)' : ''),
-      '   · 기본 ' + s.type.label + (people > 1 ? ' × ' + people + '인' : '') + ' ' + fmt(s.base) + '원'
+      L.usage + L.sep + L.usageLabels[usageKey],
+      L.type + L.sep + tr(s.type.label),
+      L.people + L.sep + peopleText,
+      L.opts + L.sep + (optNames.length ? optNames.join(', ') : L.none),
+      L.total + L.sep + fmtAmt(s.total) + (s.commercial ? L.commercialExtra : ''),
+      L.baseLine(tr(s.type.label), peopleSuffix, fmtAmt(s.base))
     ];
-    s.opts.forEach(function (o) {
-      lines.push('   · ' + o.label + ' ' + (o.price === null ? '별도 문의' : '+ ' + fmt(o.price) + '원'));
+    s.opts.forEach(function (o, i) {
+      if (o.price === null) lines.push('   · ' + L.optNull(tr(o.label)));
+      else lines.push(L.optLine(tr(o.label), '+ ' + fmtAmt(s.optConv[i])));
     });
-    lines.push(
-      '6. 캐릭터 및 참고 자료 : (외형 · 의상 · 표정 · 분위기 / 이미지 첨부)',
-      '7. 구도 및 요청사항 : (포즈 · 시선 · 원하는 분위기)',
-      '8. 희망 마감일 : '
-    );
+    lines.push(L.charRef, L.req, L.deadline);
     return lines.join('\n');
   }
 
   function render() {
     syncCards();
+    $$('[data-price]').forEach(function (el) {
+      var krw = parseInt(el.getAttribute('data-price'), 10);
+      if (isNaN(krw)) return;
+      var txt = money(krw);
+      if (el.hasAttribute('data-plus')) txt = '+ ' + txt;
+      el.textContent = txt;
+    });
+    var floatEl = $('#floatPrice');
+    if (floatEl) floatEl.textContent = LOC[lang].floatPrice(tr(TYPES.head.label), money(TYPES.head.price));
+    if (peopleOut) peopleOut.textContent = LOC[lang].people(people);
     var s = getState();
-    if (totalEl) totalEl.textContent = fmt(s.total);
+    if (totalEl) totalEl.textContent = fmtAmt(s.total);
     if (commercialBadge) commercialBadge.classList.toggle('is-on', s.commercial);
     if (breakdownEl) {
       breakdownEl.innerHTML = buildBreakdown(s).map(function (r) {
-        var text = r.value === null ? '별도 문의' : (r.plus ? '+ ' : '') + fmt(r.value) + '원';
+        var text = r.value === null ? tr('별도 문의') : (r.plus ? '+ ' : '') + fmtAmt(r.value);
         return '<li' + (r.muted ? ' class="is-muted"' : '') + '><span>' + r.label + '</span><b>' + text + '</b></li>';
       }).join('');
     }
@@ -1620,7 +2219,6 @@ a{color:inherit}
       var next = Math.min(4, Math.max(1, people + step));
       if (next === people) return;
       people = next;
-      if (peopleOut) peopleOut.textContent = people + '명';
       peopleBtns.forEach(function (x) {
         var s = parseInt(x.getAttribute('data-step'), 10) || 0;
         x.disabled = (s < 0 && people <= 1) || (s > 0 && people >= 4);
@@ -1663,8 +2261,8 @@ a{color:inherit}
       if (!text) return;
       function done(ok) {
         showToast(ok
-          ? '신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.'
-          : '복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.');
+          ? tr('신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.')
+          : tr('복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.'));
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
@@ -1685,7 +2283,9 @@ a{color:inherit}
   });
 
   /* ---------------- initial paint ---------------- */
-  render();
+  collectTextNodes();
+  collectAttrs();
+  applyLanguage(initLang);
 })();
 </script>
 </body>
