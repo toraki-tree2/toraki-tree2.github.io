@@ -511,7 +511,7 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
 .sheet-head span:first-child{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--sky-1)}
 .sheet-head span:last-child{font-size:9.5px;font-weight:600;color:var(--ink-3);background:#eaf6ff;border:1px solid var(--line-2);border-radius:999px;padding:2px 8px}
 .sheet{
-  margin:0;max-height:208px;overflow:auto;
+  margin:0;max-height:240px;overflow:auto;
   padding:14px;background:#f8fbff;border:1px solid var(--line-2);border-radius:14px;
   font-family:var(--font);font-size:11px;line-height:1.8;color:var(--ink-2);
   white-space:pre-wrap;word-break:keep-all;
@@ -519,6 +519,7 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
 .sheet::-webkit-scrollbar{width:6px}
 .sheet::-webkit-scrollbar-thumb{background:#cfe7fb;border-radius:99px}
 .copy-btn{width:100%;margin-top:12px}
+.sheet-hint{margin:10px 0 0;font-size:10.5px;line-height:1.65;color:var(--ink-3)}
 .calc-foot{
   margin:14px 0 0;padding:14px 18px;border-radius:14px;
   background:var(--box);border:1px solid var(--line-2);
@@ -601,6 +602,11 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
 }
 .hours i{width:6px;height:6px;border-radius:50%;background:var(--sky-2);box-shadow:0 0 0 3px rgba(14,165,233,.15)}
 .hours small{font-weight:500;color:var(--ink-3)}
+.pay-info{position:relative;display:grid;gap:7px;margin-top:20px}
+.pay-row{display:flex;gap:10px;align-items:baseline;padding:11px 14px;background:rgba(255,255,255,.8);border:1px solid var(--line-2);border-radius:13px;font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+.pay-row b{flex:0 0 96px;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--sky-1)}
+.pay-row span{flex:1;min-width:0}
+@media(max-width:560px){.pay-row{flex-direction:column;gap:2px}.pay-row b{flex:none}}
 @media(max-width:760px){
   .contact-card{padding:24px;border-radius:22px}
   .contact-links{grid-template-columns:1fr}
@@ -986,7 +992,7 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
       </div>
     </article>
 
-    <p class="rate-note">USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.</p>
+    <p class="rate-note">USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)입니다. 해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.</p>
   </section>
 
   <!-- ================= 04 PROCESS ================= -->
@@ -994,23 +1000,23 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
     <div class="section-head">
       <span class="eyebrow">04 — PROCESS</span>
       <h2 id="processTitle">작업 과정</h2>
-      <p>문의부터 완성까지 다섯 단계로 진행됩니다. 중간 과정마다 진행 상황을 안내드립니다.</p>
+      <p>신청서 접수부터 완성까지 다섯 단계로 진행됩니다. 국내는 계좌이체, 해외는 PayPal 인보이스로 결제하며, 중간 과정마다 진행 상황을 안내드립니다.</p>
     </div>
     <ol class="steps">
       <li class="step">
         <span class="step-num">01</span>
-        <h3>문의 및 신청</h3>
-        <p>아트머그나 메일로 용도·타입·자료를 보내 주세요. 아래 계산기로 신청서를 먼저 만들 수 있습니다.</p>
+        <h3>신청서 접수</h3>
+        <p>이메일(skanwlrl48@naver.com) 또는 X DM으로 용도·타입·자료를 보내 주세요. 아래 계산기에서 신청서를 복사해 붙여넣을 수 있습니다.</p>
       </li>
       <li class="step">
         <span class="step-num">02</span>
-        <h3>견적 확인 · 주문</h3>
-        <p>금액과 일정을 확인한 뒤 주문을 진행합니다. 시작일과 마감일을 함께 정합니다.</p>
+        <h3>견적 확정 · 결제 안내</h3>
+        <p>금액과 일정을 확인해 견적을 확정한 뒤 입금 계좌를 안내드립니다. 국내는 계좌이체, 해외는 PayPal 인보이스(해외 카드·PayPal 결제)로 진행합니다.</p>
       </li>
       <li class="step">
         <span class="step-num">03</span>
         <h3>스케치 · 컬러러프</h3>
-        <p>구도와 색감을 먼저 확인합니다. 이 단계에서 수정 1회가 포함됩니다.</p>
+        <p>입금 또는 결제가 확인되면 러프를 시작합니다. 구도와 색감을 먼저 확인하며, 이 단계에서 수정 1회가 포함됩니다.</p>
       </li>
       <li class="step">
         <span class="step-num">04</span>
@@ -1030,7 +1036,7 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
     <div class="section-head">
       <span class="eyebrow">05 — PRICE</span>
       <h2 id="priceTitle">예상 견적 계산기</h2>
-      <p>타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다.</p>
+      <p>타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다. 양식을 복사해 이메일이나 X DM으로 보내 주세요.</p>
     </div>
 
     <div class="calc">
@@ -1147,19 +1153,21 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
    · 기본 두상 50,000원
 6. 캐릭터 및 참고 자료 : (외형 · 의상 · 표정 · 분위기 / 이미지 첨부)
 7. 구도 및 요청사항 : (포즈 · 시선 · 원하는 분위기)
-8. 희망 마감일 : </pre>
+8. 희망 연락·결제 방식 : 이메일 / X DM (확정 후 계좌이체 / 해외는 PayPal 인보이스)
+9. 희망 마감일 : </pre>
         <button type="button" class="btn btn-primary copy-btn" id="copyBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v9.5A2.5 2.5 0 0 0 6.5 17"/></svg>
           양식 복사하기
         </button>
+        <p class="sheet-hint">복사한 신청서는 이메일(skanwlrl48@naver.com)이나 X DM으로 보내 주세요. 견적 확정 후 국내는 계좌이체, 해외는 PayPal 인보이스로 안내드립니다.</p>
       </aside>
     </div>
 
     <p class="calc-foot">
       <b>상업용·복잡한 배경</b>은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며,
-      정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다.
+      정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다. 국내는 견적 확정 후 입금 계좌를 안내드리고 계좌이체로, 해외는 PayPal 인보이스로 결제합니다.
     </p>
-    <p class="rate-note">USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.</p>
+    <p class="rate-note">USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)입니다. 해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.</p>
     <noscript>
       <p class="calc-foot">자바스크립트를 켜면 예상 견적 계산기와 작품 크게 보기를 사용할 수 있습니다. 문의는 아래 연락처로 보내 주세요.</p>
     </noscript>
@@ -1174,6 +1182,16 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
     </div>
 
     <div class="faq">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-pay">
+          <span class="q" aria-hidden="true">Q</span>
+          <span class="txt">신청과 결제는 어떻게 하나요?</span>
+          <span class="ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a-pay">
+          <div><p>이메일(skanwlrl48@naver.com) 또는 X DM으로 신청서를 보내 주세요. 견적이 확정되면 국내는 견적 확정 후 입금 계좌를 안내드리고 계좌이체로, 해외는 PayPal 인보이스(해외 카드·PayPal 결제)로 진행합니다. 입금·결제가 확인된 뒤 러프를 시작합니다.</p></div>
+        </div>
+      </div>
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a-1">
           <span class="q" aria-hidden="true">Q</span>
@@ -1255,6 +1273,10 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
           <dt>피드백 안내</dt>
           <dd>수정사항이나 추가 요청은 한 번에 모아서 말씀해 주시면 더 빠르고 정확하게 반영할 수 있습니다.</dd>
         </div>
+        <div>
+          <dt>결제 안내</dt>
+          <dd>국내는 견적 확정 후 안내드리는 입금 계좌로 계좌이체, 해외는 PayPal 인보이스로 진행합니다. PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있으며, 입금·결제 확인 후 러프를 시작합니다.</dd>
+        </div>
       </dl>
     </div>
   </section>
@@ -1264,31 +1286,36 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
     <div class="section-head">
       <span class="eyebrow">07 — CONTACT</span>
       <h2 id="contactTitle">문의 · 신청</h2>
-      <p>아트머그에서 주문하시면 진행 상황과 수정 요청을 한 곳에서 관리할 수 있습니다.</p>
+      <p>예상 견적과 신청서를 확인한 뒤 이메일 또는 X DM으로 접수해 주세요. 견적 확정 후 국내는 계좌이체, 해외는 PayPal 인보이스로 안내드립니다.</p>
     </div>
 
     <div class="contact-card">
       <span class="eyebrow">TORAKI · tree2</span>
       <h2>작업을 시작해 볼까요?</h2>
-      <p>캐릭터와 참고 자료, 원하는 분위기를 보내 주세요. 예상 금액은 위 계산기로 먼저 확인할 수 있습니다.</p>
+      <p>캐릭터와 참고 자료, 원하는 분위기를 신청서와 함께 보내 주세요. 위 계산기에서 양식을 복사해 메일이나 X DM에 붙여넣을 수 있습니다.</p>
       <div class="contact-main">
-        <a class="btn btn-primary btn-big" href="https://artmug.kr/index.php?channel=view&amp;uid=18784" target="_blank" rel="noopener">
-          아트머그에서 신청하기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        <a class="btn btn-primary btn-big" id="mailCta" href="mailto:skanwlrl48@naver.com?subject=Toraki%20%EC%BB%A4%EB%AF%B8%EC%85%98%20%EC%9D%98%EB%A2%B0">
+          이메일로 직접 의뢰하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
         </a>
+      </div>
+      <div class="pay-info">
+        <div class="pay-row"><b>신청서 접수</b><span>이메일 또는 X DM으로 신청서를 접수합니다.</span></div>
+        <div class="pay-row"><b>결제</b><span>국내는 견적 확정 후 입금 계좌 안내 → 계좌이체 → 입금 확인 후 러프 착수, 해외는 PayPal 인보이스 발송 → 결제 확인 후 작업 착수</span></div>
+        <div class="pay-row"><b>해외 결제</b><span>해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.</span></div>
       </div>
       <div class="contact-links">
         <a class="link-card" href="https://x.com/leehwatree" target="_blank" rel="noopener">
           <b>X @leehwatree <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></b>
-          <span>2.6만 팔로워 · 최근 작업 소식</span>
+          <span>2.6만 팔로워 · X DM 접수 가능</span>
         </a>
         <a class="link-card" href="https://www.pixiv.net/users/61124088" target="_blank" rel="noopener">
           <b>Pixiv 虎木 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></b>
           <span>92작품 · 작업 아카이브</span>
         </a>
-        <a class="link-card" href="mailto:skanwlrl48@naver.com?subject=Toraki%20%EC%BB%A4%EB%AF%B8%EC%85%98%20%EB%AC%B8%EC%9D%98">
-          <b>이메일 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></b>
-          <span>skanwlrl48@naver.com</span>
+        <a class="link-card" href="https://artmug.kr/index.php?channel=view&amp;uid=18784" target="_blank" rel="noopener">
+          <b>아트머그 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></b>
+          <span>tree2 · 아트머그에서도 주문 가능</span>
         </a>
       </div>
       <p class="hours"><i aria-hidden="true"></i><span>평일 20:00 ~ 23:30 · 주말 AM 06:00 ~ PM 11:30</span><small>· 문의 답변율 100%</small></p>
@@ -1631,19 +1658,20 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "머리부터 발끝까지": "Head to toe",
   "포즈와 의상 전체": "Full pose and outfit",
   "작업 과정": "Process",
-  "문의부터 완성까지 다섯 단계로 진행됩니다. 중간 과정마다 진행 상황을 안내드립니다.": "Five steps from inquiry to delivery. I'll keep you updated at every stage.",
-  "문의 및 신청": "Inquire & apply",
-  "아트머그나 메일로 용도·타입·자료를 보내 주세요. 아래 계산기로 신청서를 먼저 만들 수 있습니다.": "Send your use case, type, and references via Artmug or email. You can also generate a commission sheet with the calculator below first.",
-  "견적 확인 · 주문": "Confirm quote & order",
-  "금액과 일정을 확인한 뒤 주문을 진행합니다. 시작일과 마감일을 함께 정합니다.": "Once you're happy with the price and schedule, we proceed with your order and set the start and due dates together.",
+  "신청서 접수부터 완성까지 다섯 단계로 진행됩니다. 국내는 계좌이체, 해외는 PayPal 인보이스로 결제하며, 중간 과정마다 진행 상황을 안내드립니다.": "Five steps from sheet submission to delivery. International payments are handled via PayPal invoice, and I'll keep you updated at every stage.",
+  "신청서 접수": "Send Your Sheet",
+  "이메일(skanwlrl48@naver.com) 또는 X DM으로 용도·타입·자료를 보내 주세요. 아래 계산기에서 신청서를 복사해 붙여넣을 수 있습니다.": "Send your use case, type, and references by email (skanwlrl48@naver.com) or X DM. You can copy a ready-made commission sheet from the calculator below and paste it in.",
+  "견적 확정 · 결제 안내": "Confirm Quote & Payment",
+  "금액과 일정을 확인해 견적을 확정한 뒤 입금 계좌를 안내드립니다. 국내는 계좌이체, 해외는 PayPal 인보이스(해외 카드·PayPal 결제)로 진행합니다.": "Once you approve the price and schedule, the quote is confirmed and I send a PayPal invoice (international cards and PayPal accepted).",
   "스케치 · 컬러러프": "Sketch & color rough",
-  "구도와 색감을 먼저 확인합니다. 이 단계에서 수정 1회가 포함됩니다.": "You check the composition and colors first. One revision is included at this stage.",
+  "입금 또는 결제가 확인되면 러프를 시작합니다. 구도와 색감을 먼저 확인하며, 이 단계에서 수정 1회가 포함됩니다.": "Once payment is confirmed, I start on the rough. You check the composition and colors first — one revision is included at this stage.",
   "완성 80 ~ 90%": "80–90% finish",
   "디테일과 톤을 점검합니다. 마지막 수정 1회가 포함됩니다.": "We review the details and tones. The final revision is included here.",
   "최종 완성 · 전달": "Final finish & delivery",
   "JPG 300dpi 원본을 전달합니다. (가로 3000px 이상)": "You receive the final JPG at 300 dpi (3000px+ wide).",
   "예상 견적 계산기": "Instant Quote Calculator",
-  "타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다.": "Pick a type and options to see an instant estimate — a commission sheet is generated automatically.",
+  "타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다. 양식을 복사해 이메일이나 X DM으로 보내 주세요.": "Pick a type and options to see an instant estimate — a commission sheet is generated automatically. Copy the sheet and send it by email or X DM.",
+  "복사한 신청서는 이메일(skanwlrl48@naver.com)이나 X DM으로 보내 주세요. 견적 확정 후 국내는 계좌이체, 해외는 PayPal 인보이스로 안내드립니다.": "Send the copied sheet by email (skanwlrl48@naver.com) or X DM. Once the quote is confirmed, payment is made via PayPal invoice.",
   "기본 타입": "Base type",
   "추가 옵션": "Add-ons",
   "배경 추가": "Add Background",
@@ -1666,9 +1694,11 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "자동 작성": "Auto-filled",
   "양식 복사하기": "Copy Sheet",
   "상업용·복잡한 배경": "Commercial use & complex backgrounds",
-  "은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며, 정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다.": " are quoted separately depending on difficulty. Estimates are for reference only; the exact price is confirmed after reviewing the character, composition, and references at inquiry.",
+  "은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며, 정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다. 국내는 견적 확정 후 입금 계좌를 안내드리고 계좌이체로, 해외는 PayPal 인보이스로 결제합니다.": " are quoted separately depending on difficulty. Estimates are for reference only; the exact price is confirmed after reviewing the character, composition, and references at inquiry. International payments are made via PayPal invoice once the quote is confirmed.",
   "자주 묻는 질문": "FAQ",
   "신청 전에 확인하면 좋은 내용을 모았습니다.": "Useful things to know before you request.",
+  "신청과 결제는 어떻게 하나요?": "How do I apply and pay?",
+  "이메일(skanwlrl48@naver.com) 또는 X DM으로 신청서를 보내 주세요. 견적이 확정되면 국내는 견적 확정 후 입금 계좌를 안내드리고 계좌이체로, 해외는 PayPal 인보이스(해외 카드·PayPal 결제)로 진행합니다. 입금·결제가 확인된 뒤 러프를 시작합니다.": "Send your commission sheet by email (skanwlrl48@naver.com) or X DM. Once the quote is confirmed, I send a PayPal invoice (international cards and PayPal accepted). The rough starts after payment is confirmed.",
   "어떤 타입을 골라야 할지 모르겠어요.": "I'm not sure which type to choose.",
   "사용 용도를 알려 주시면 맞는 타입을 추천드립니다. 방송 대기화면·프로필은 두상·흉상, 커버곡·굿즈는 반신·전신이 잘 어울립니다.": "Tell me how you plan to use it and I'll recommend the right type. Headshot and Bust-up work well for stream BRB screens and profiles; Half-body and Full-body suit cover art and goods.",
   "배경 추가와 배경 분리는 어떻게 다른가요?": "What's the difference between Add Background and Separate Background Layer?",
@@ -1690,12 +1720,21 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "복잡한 배경, 소품, 화려한 장신구 등은 난이도에 따라 추가금이 발생할 수 있습니다.": "Complex backgrounds, props, elaborate accessories, and similar details may incur an extra fee depending on difficulty.",
   "피드백 안내": "Feedback",
   "수정사항이나 추가 요청은 한 번에 모아서 말씀해 주시면 더 빠르고 정확하게 반영할 수 있습니다.": "Sending your revision notes or extra requests all at once helps me apply them faster and more accurately.",
+  "결제 안내": "Payment",
+  "국내는 견적 확정 후 안내드리는 입금 계좌로 계좌이체, 해외는 PayPal 인보이스로 진행합니다. PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있으며, 입금·결제 확인 후 러프를 시작합니다.": "Payments are processed via PayPal invoice after the quote is confirmed. The final quote may be adjusted for PayPal's international payment fee (about 5–8%). The rough starts once payment is confirmed.",
   "문의 · 신청": "Inquire & Order",
-  "아트머그에서 주문하시면 진행 상황과 수정 요청을 한 곳에서 관리할 수 있습니다.": "Ordering through Artmug lets you track progress and send revision requests all in one place.",
+  "예상 견적과 신청서를 확인한 뒤 이메일 또는 X DM으로 접수해 주세요. 견적 확정 후 국내는 계좌이체, 해외는 PayPal 인보이스로 안내드립니다.": "Check your estimate and commission sheet, then send them by email or X DM. Once the quote is confirmed, I send a PayPal invoice for payment.",
   "작업을 시작해 볼까요?": "Shall we start your commission?",
-  "캐릭터와 참고 자료, 원하는 분위기를 보내 주세요. 예상 금액은 위 계산기로 먼저 확인할 수 있습니다.": "Send me your character, references, and the mood you have in mind. You can check an estimated price with the calculator above first.",
-  "아트머그에서 신청하기": "Request on Artmug",
-  "2.6만 팔로워 · 최근 작업 소식": "26K followers · latest work updates",
+  "캐릭터와 참고 자료, 원하는 분위기를 신청서와 함께 보내 주세요. 위 계산기에서 양식을 복사해 메일이나 X DM에 붙여넣을 수 있습니다.": "Send your character, references, and the mood you have in mind along with the commission sheet. Copy the sheet from the calculator above and paste it into an email or X DM.",
+  "이메일로 직접 의뢰하기": "Request Directly by Email",
+  "접수 방법": "How to Apply",
+  "이메일 또는 X DM으로 신청서를 접수합니다.": "Submit your commission sheet by email or X DM.",
+  "결제": "Payment",
+  "국내는 견적 확정 후 입금 계좌 안내 → 계좌이체 → 입금 확인 후 러프 착수, 해외는 PayPal 인보이스 발송 → 결제 확인 후 작업 착수": "After the quote is confirmed, I send a PayPal invoice (international cards and PayPal accepted); work starts once payment is confirmed.",
+  "해외 결제": "PayPal Fee",
+  "해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.": "International payments are handled via PayPal invoice; the final quote may be adjusted for PayPal's international fee (about 5–8%).",
+  "2.6만 팔로워 · X DM 접수 가능": "26K followers · X DM inquiries welcome",
+  "tree2 · 아트머그에서도 주문 가능": "tree2 · Also available on Artmug",
   "92작품 · 작업 아카이브": "92 works · artwork archive",
   "이메일": "Email",
   "평일 20:00 ~ 23:30 · 주말 AM 06:00 ~ PM 11:30": "Weekdays 20:00–23:30 · Weekends 06:00–23:30",
@@ -1716,10 +1755,10 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "다음 작품": "Next artwork",
   "언어 선택": "Language",
   "작품 이미지": "Artwork",
-  "신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.": "Commission sheet copied. Paste it into Artmug or an email.",
+  "신청서를 복사했어요. 이메일이나 X DM으로 붙여넣어 보내 주세요.": "Commission sheet copied. Paste it into an email or X DM.",
   "복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.": "Couldn't copy automatically. Press and hold the sheet to copy it manually.",
   "이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.": "Couldn't load the image. Please try again in a moment.",
-  "USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.": "USD/JPY prices are converted for reference only (as of Dec 18, 2026: 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW). The final quote may be adjusted for international payment fees and other charges."
+  "USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)입니다. 해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.": "USD/JPY prices are converted for reference only (as of Dec 18, 2026: 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW). International payments are handled via PayPal invoice, and the final quote may be adjusted for PayPal's international payment fee (about 5–8%)."
 },
     ja: {
   "본문으로 건너뛰기": "本文へスキップ",
@@ -1795,19 +1834,20 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "머리부터 발끝까지": "頭の先からつま先まで",
   "포즈와 의상 전체": "ポーズと衣装の全体",
   "작업 과정": "制作の流れ",
-  "문의부터 완성까지 다섯 단계로 진행됩니다. 중간 과정마다 진행 상황을 안내드립니다.": "お問い合わせから完成まで5ステップで進めます。各工程ごとに進捗をお知らせします。",
-  "문의 및 신청": "お問い合わせ・申し込み",
-  "아트머그나 메일로 용도·타입·자료를 보내 주세요. 아래 계산기로 신청서를 먼저 만들 수 있습니다.": "アートマグまたはメールで、用途・タイプ・資料をお送りください。下の計算機で先に申請書を作成することもできます。",
-  "견적 확인 · 주문": "見積もり確認・ご注文",
-  "금액과 일정을 확인한 뒤 주문을 진행합니다. 시작일과 마감일을 함께 정합니다.": "金額とスケジュールをご確認のうえ、ご注文を進めます。開始日と締め切り日を一緒に決めます。",
+  "신청서 접수부터 완성까지 다섯 단계로 진행됩니다. 국내는 계좌이체, 해외는 PayPal 인보이스로 결제하며, 중간 과정마다 진행 상황을 안내드립니다.": "申請フォームの受付から完成まで5ステップで進めます。海外からのお支払いはPayPalインボイスで承り、各工程ごとに進捗をお知らせします。",
+  "신청서 접수": "申請フォームの送付",
+  "이메일(skanwlrl48@naver.com) 또는 X DM으로 용도·타입·자료를 보내 주세요. 아래 계산기에서 신청서를 복사해 붙여넣을 수 있습니다.": "メール（skanwlrl48@naver.com）またはX DMで、用途・タイプ・資料をお送りください。下の計算機で申請フォームをコピーして貼り付けられます。",
+  "견적 확정 · 결제 안내": "見積確定・お支払いのご案内",
+  "금액과 일정을 확인해 견적을 확정한 뒤 입금 계좌를 안내드립니다. 국내는 계좌이체, 해외는 PayPal 인보이스(해외 카드·PayPal 결제)로 진행합니다.": "金額とスケジュールをご確認いただき見積もりを確定した後、PayPalインボイス（海外カード・PayPal決済対応）をお送りします。",
   "스케치 · 컬러러프": "スケッチ・カララフ",
-  "구도와 색감을 먼저 확인합니다. 이 단계에서 수정 1회가 포함됩니다.": "構図と色味を先にご確認いただきます。この段階で修正1回が含まれます。",
+  "입금 또는 결제가 확인되면 러프를 시작합니다. 구도와 색감을 먼저 확인하며, 이 단계에서 수정 1회가 포함됩니다.": "お支払いの確認後、ラフに着手します。構図と色味を先にご確認いただき、この段階で修正1回が含まれます。",
   "완성 80 ~ 90%": "完成80〜90%",
   "디테일과 톤을 점검합니다. 마지막 수정 1회가 포함됩니다.": "細部とトーンをチェックします。最後の修正1回が含まれます。",
   "최종 완성 · 전달": "最終仕上げ・お届け",
   "JPG 300dpi 원본을 전달합니다. (가로 3000px 이상)": "JPG 300dpiの原本をお渡しします（横3000px以上）。",
   "예상 견적 계산기": "見積もりシミュレーター",
-  "타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다.": "タイプとオプションを選ぶと概算金額がすぐに計算され、申請フォームが自動で作成されます。",
+  "타입과 옵션을 고르면 예상 금액이 바로 계산되고, 신청서 양식이 자동으로 만들어집니다. 양식을 복사해 이메일이나 X DM으로 보내 주세요.": "タイプとオプションを選ぶと概算金額がすぐに計算され、申請フォームが自動作成されます。フォームをコピーしてメールまたはX DMでお送りください。",
+  "복사한 신청서는 이메일(skanwlrl48@naver.com)이나 X DM으로 보내 주세요. 견적 확정 후 국내는 계좌이체, 해외는 PayPal 인보이스로 안내드립니다.": "コピーしたフォームはメール（skanwlrl48@naver.com）またはX DMでお送りください。見積もり確定後、PayPalインボイスでご案内します。",
   "기본 타입": "基本タイプ",
   "추가 옵션": "追加オプション",
   "배경 추가": "背景追加",
@@ -1830,9 +1870,11 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "자동 작성": "自動作成",
   "양식 복사하기": "フォームをコピー",
   "상업용·복잡한 배경": "商用利用・複雑な背景",
-  "은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며, 정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다.": "は難易度に応じて別途お見積もりをご案内します。概算金額は参考値で、正確な金額はお問い合わせ時にキャラクター・構図・資料を確認したうえで確定します。",
+  "은 난이도에 따라 별도 견적으로 안내드립니다. 예상 금액은 참고용이며, 정확한 금액은 문의 시 캐릭터·구도·자료를 확인한 뒤 확정됩니다. 국내는 견적 확정 후 입금 계좌를 안내드리고 계좌이체로, 해외는 PayPal 인보이스로 결제합니다.": "は難易度に応じて別途お見積もりをご案内します。概算金額は参考値で、正確な金額はお問い合わせ時にキャラクター・構図・資料を確認したうえで確定します。海外からのお支払いは見積もり確定後にPayPalインボイスでご案内します。",
   "자주 묻는 질문": "よくある質問",
   "신청 전에 확인하면 좋은 내용을 모았습니다.": "ご依頼前に確認しておきたい内容をまとめました。",
+  "신청과 결제는 어떻게 하나요?": "申請とお支払いはどのように進めますか？",
+  "이메일(skanwlrl48@naver.com) 또는 X DM으로 신청서를 보내 주세요. 견적이 확정되면 국내는 견적 확정 후 입금 계좌를 안내드리고 계좌이체로, 해외는 PayPal 인보이스(해외 카드·PayPal 결제)로 진행합니다. 입금·결제가 확인된 뒤 러프를 시작합니다.": "メール（skanwlrl48@naver.com）またはX DMで申請フォームをお送りください。見積もり確定後、PayPalインボイス（海外カード・PayPal決済対応）をお送りします。お支払い確認後にラフに着手します。",
   "어떤 타입을 골라야 할지 모르겠어요.": "どのタイプを選べばいいか分かりません。",
   "사용 용도를 알려 주시면 맞는 타입을 추천드립니다. 방송 대기화면·프로필은 두상·흉상, 커버곡·굿즈는 반신·전신이 잘 어울립니다.": "用途をお教えいただければ、最適なタイプをおすすめします。配信待機画面・プロフィールには胸上・バストアップ、カバーイラスト・グッズには半身・全身がよく合います。",
   "배경 추가와 배경 분리는 어떻게 다른가요?": "背景追加と背景透過・レイヤー分けはどう違いますか？",
@@ -1854,12 +1896,21 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "복잡한 배경, 소품, 화려한 장신구 등은 난이도에 따라 추가금이 발생할 수 있습니다.": "複雑な背景・小道具・華やかな装飾品などは、難易度に応じて追加料金が発生する場合があります。",
   "피드백 안내": "フィードバックについて",
   "수정사항이나 추가 요청은 한 번에 모아서 말씀해 주시면 더 빠르고 정확하게 반영할 수 있습니다.": "修正点や追加のご要望は一度にまとめてお伝えいただくと、より早く正確に反映できます。",
+  "결제 안내": "お支払いについて",
+  "국내는 견적 확정 후 안내드리는 입금 계좌로 계좌이체, 해외는 PayPal 인보이스로 진행합니다. PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있으며, 입금·결제 확인 후 러프를 시작합니다.": "海外からのお支払いは見積もり確定後にPayPalインボイスで承ります。PayPalの海外決済手数料（約5〜8%）に応じて最終見積もりを調整する場合があり、お支払い確認後にラフに着手します。",
   "문의 · 신청": "お問い合わせ・ご依頼",
-  "아트머그에서 주문하시면 진행 상황과 수정 요청을 한 곳에서 관리할 수 있습니다.": "アートマグでご注文いただくと、進行状況と修正依頼を一か所で管理できます。",
+  "예상 견적과 신청서를 확인한 뒤 이메일 또는 X DM으로 접수해 주세요. 견적 확정 후 국내는 계좌이체, 해외는 PayPal 인보이스로 안내드립니다.": "概算見積もりと申請フォームをご確認のうえ、メールまたはX DMでお送りください。見積もり確定後、PayPalインボイスでご案内します。",
   "작업을 시작해 볼까요?": "制作を始めてみませんか？",
-  "캐릭터와 참고 자료, 원하는 분위기를 보내 주세요. 예상 금액은 위 계산기로 먼저 확인할 수 있습니다.": "キャラクターと参考資料、ご希望の雰囲気をお送りください。概算金額は上の計算機で先にご確認いただけます。",
-  "아트머그에서 신청하기": "アートマグで依頼する",
-  "2.6만 팔로워 · 최근 작업 소식": "フォロワー2.6万人・最新作のお知らせ",
+  "캐릭터와 참고 자료, 원하는 분위기를 신청서와 함께 보내 주세요. 위 계산기에서 양식을 복사해 메일이나 X DM에 붙여넣을 수 있습니다.": "キャラクター・参考資料・ご希望の雰囲気を申請フォームと一緒にお送りください。上の計算機でフォームをコピーし、メールまたはX DMに貼り付けられます。",
+  "이메일로 직접 의뢰하기": "メールで直接依頼する",
+  "접수 방법": "受付方法",
+  "이메일 또는 X DM으로 신청서를 접수합니다.": "メールまたはX DMで申請フォームを受け付けます。",
+  "결제": "お支払い",
+  "국내는 견적 확정 후 입금 계좌 안내 → 계좌이체 → 입금 확인 후 러프 착수, 해외는 PayPal 인보이스 발송 → 결제 확인 후 작업 착수": "見積もり確定後、PayPalインボイス（海外カード・PayPal決済対応）をお送りします。お支払い確認後に制作に着手します。",
+  "해외 결제": "海外決済",
+  "해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.": "海外からのお支払いはPayPalインボイスで承ります。PayPalの海外決済手数料（約5〜8%）に応じて最終見積もりを調整する場合があります。",
+  "2.6만 팔로워 · X DM 접수 가능": "フォロワー2.6万人・X DMでのご依頼も可",
+  "tree2 · 아트머그에서도 주문 가능": "tree2・アートマグでもご依頼可能",
   "92작품 · 작업 아카이브": "92作品・作品アーカイブ",
   "이메일": "メール",
   "평일 20:00 ~ 23:30 · 주말 AM 06:00 ~ PM 11:30": "平日 20:00〜23:30・週末 06:00〜23:30",
@@ -1880,10 +1931,10 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
   "다음 작품": "次の作品",
   "언어 선택": "言語",
   "작품 이미지": "作品画像",
-  "신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.": "申請フォームをコピーしました。アートマグまたはメールに貼り付けてください。",
+  "신청서를 복사했어요. 이메일이나 X DM으로 붙여넣어 보내 주세요.": "申請フォームをコピーしました。メールまたはX DMに貼り付けてお送りください。",
   "복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.": "コピーできませんでした。申請フォームを長押しして直接コピーしてください。",
   "이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.": "画像を読み込めませんでした。しばらくしてからもう一度お試しください。",
-  "USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)이며, 실제 해외 결제 수수료 등에 따라 최종 견적 시 조율될 수 있습니다.": "米ドル・円の価格は参考用の換算額です（2026年12月18日時点：1 USD ≈ 1,344 KRW、100 JPY ≈ 834 KRW）。海外決済手数料などにより、最終見積もり時に調整される場合があります。"
+  "USD/JPY 가격은 참고용 환산 금액(2026-12-18 기준 1 USD ≈ 1,344 KRW, 100 JPY ≈ 834 KRW)입니다. 해외 결제는 PayPal 인보이스로 진행하며, PayPal 해외 결제 수수료(약 5~8%)에 따라 최종 견적이 조율될 수 있습니다.": "米ドル・円の価格は参考用の換算額です（2026年12月18日時点：1 USD ≈ 1,344 KRW、100 JPY ≈ 834 KRW）。海外からのお支払いはPayPalインボイスで承り、PayPalの海外決済手数料（約5〜8%）に応じて最終見積もりを調整する場合があります。"
 }
   };
 
@@ -1910,7 +1961,8 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
         optNull: function (label) { return label + ' 별도 문의'; },
         charRef: '6. 캐릭터 및 참고 자료 : (외형 · 의상 · 표정 · 분위기 / 이미지 첨부)',
         req: '7. 구도 및 요청사항 : (포즈 · 시선 · 원하는 분위기)',
-        deadline: '8. 희망 마감일 : '
+        payment: '8. 희망 연락·결제 방식 : 이메일 / X DM (확정 후 계좌이체 / 해외는 PayPal 인보이스)',
+        deadline: '9. 희망 마감일 : '
       }
     },
     en: {
@@ -1935,7 +1987,8 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
         optNull: function (label) { return label + ' (quoted separately)'; },
         charRef: '6. Character & References: (Appearance · Outfit · Expression · Mood / attach images)',
         req: '7. Composition & Requests: (Pose · Gaze · Preferred Mood)',
-        deadline: '8. Preferred Deadline: '
+        payment: '8. Payment Method : PayPal Invoice (USD) · Contact: Email / X DM',
+        deadline: '9. Preferred Deadline: '
       }
     },
     ja: {
@@ -1960,7 +2013,8 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
         optNull: function (label) { return label + '（別途お見積もり）'; },
         charRef: '6. キャラクター・参考資料：（外見・衣装・表情・雰囲気／画像添付）',
         req: '7. 構図・ご要望：（ポーズ・視線・希望の雰囲気）',
-        deadline: '8. 希望納期：'
+        payment: '8. お支払い方法 : PayPalインボイス（海外カード・PayPal対応）· ご連絡：メール / X DM',
+        deadline: '9. 希望納期：'
       }
     }
   };
@@ -2043,6 +2097,11 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
     attrSnaps.forEach(function (a) {
       a.el.setAttribute(a.attr, lang === 'ko' ? a.raw : trAttr(a.key));
     });
+    var mailCta = $('#mailCta');
+    if (mailCta) {
+      var mailSubj = lang === 'ko' ? 'Toraki 커미션 의뢰' : (lang === 'ja' ? 'Toraki コミッション依頼' : 'Toraki Commission Inquiry');
+      mailCta.setAttribute('href', 'mailto:skanwlrl48@naver.com?subject=' + encodeURIComponent(mailSubj));
+    }
     $$('.lang-btn').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('is-active', on);
@@ -2173,7 +2232,7 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
       if (o.price === null) lines.push('   · ' + L.optNull(tr(o.label)));
       else lines.push(L.optLine(tr(o.label), '+ ' + fmtAmt(s.optConv[i])));
     });
-    lines.push(L.charRef, L.req, L.deadline);
+    lines.push(L.charRef, L.req, L.payment, L.deadline);
     return lines.join('\n');
   }
 
@@ -2261,7 +2320,7 @@ html[lang="en"] body{word-break:normal;overflow-wrap:break-word}
       if (!text) return;
       function done(ok) {
         showToast(ok
-          ? tr('신청서를 복사했어요. 아트머그나 메일로 붙여넣어 주세요.')
+          ? tr('신청서를 복사했어요. 이메일이나 X DM으로 붙여넣어 보내 주세요.')
           : tr('복사하지 못했어요. 신청서를 길게 눌러 직접 복사해 주세요.'));
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
