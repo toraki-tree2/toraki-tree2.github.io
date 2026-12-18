@@ -128,7 +128,7 @@ a{color:inherit}
 
 /* ---------- floating rail (desktop) ---------- */
 .rail{
-  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:55;
+  position:fixed;right:max(18px,calc(50% - 668px));top:50%;transform:translateY(-50%);z-index:55;
   width:112px;padding:14px 10px 12px;display:none;flex-direction:column;gap:2px;text-align:center;
   background:rgba(255,255,255,.9);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
